@@ -4,24 +4,24 @@
  * Plugin URI: https://speaker-lite.merkulov.design/
  * Description: Create an audio version of your posts, with a selection of more than 120+ voices across more than 30+ languages and variants.
  * Author: Merkulove
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author URI: https://1.envato.market/cc-merkulove
  * Requires PHP: 5.6
  * Requires at least: 3.0
- * Tested up to: 5.4.2
+ * Tested up to: 5.5
  * Text Domain: speaker-lite
  **/
 
 /**
- * {{plugin_description}}
- * Exclusively on Envato Market: {{plugin_uri}}
+ * Create an audio version of your posts, with a selection of more than 120+ voices across more than 30 languages and variants.
+ * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         {{plugin_version}}
- * @copyright       {{plugin_copyright}}
- * @license         {{license}}
- * @contributors    {{contributors}}
- * @support         {{plugin_support}}
+ * @version         1.0.1
+ * @copyright       Copyright (C) 2018 - 2020 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @license         (ISC OR GPL-3.0)
+ * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
+ * @support         help@merkulov.design
  **/
 
 namespace Merkulove;

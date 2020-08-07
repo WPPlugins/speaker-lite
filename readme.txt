@@ -1,11 +1,11 @@
 === Plugin Name ===
 Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
-Tags: text to speech, google voice, ssml, voice, page audio, text to audio, speech, listen, read, text-to-speech, post audio, player
+Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech, listen, read, text-to-speech, post audio, player
 Requires at least: 4.4
-Tested up to: 5.4
+Tested up to: 5.5
 Requires PHP: 5.6
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -122,5 +122,8 @@ Google provides a free quota of 4 million characters every month. If your websit
 
 == Changelog ==
 
-= 1.0 =
+= 1.0.1 =
+* Minor code improvements
+
+= 1.0.0 =
 * Initial Release
