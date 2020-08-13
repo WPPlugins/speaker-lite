@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.0.1
+ * @version         1.0.2
  * @copyright       Copyright (C) 2018 - 2020 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -560,6 +560,7 @@ final class SettingsFields {
 			'ta-IN' => 'Tamil (தமிழ்)',
 			'te-IN' => 'Telugu (తెలుగు)',
 			'th-TH'  => 'Thai (ภาษาไทย)',
+            'yue-HK' => 'Yue Chinese',
 		];
 
 		/** If we inside, this means that a new language has added. */
@@ -713,6 +714,7 @@ final class SettingsFields {
             <div>
                 <audio controls="">
                     <source src="https://cloud.google.com/text-to-speech/docs/audio/<?php echo esc_attr( Settings::get_instance()->options['language'] ); ?>.mp3" type="audio/mp3">
+                    <source src="https://cloud.google.com/text-to-speech/docs/audio/<?php echo esc_attr( Settings::get_instance()->options['language'] ); ?>.wav" type="audio/mp3">
 					<?php esc_html_e( 'Your browser does not support the audio element.', 'speaker-lite' ); ?>
                 </audio>
             </div>

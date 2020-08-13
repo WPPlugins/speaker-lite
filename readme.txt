@@ -122,6 +122,9 @@ Google provides a free quota of 4 million characters every month. If your websit
 
 == Changelog ==
 
+= 1.0.2 =
+* Added new language Yue Chinese (yue-HK) and 4 voices for it
+
 = 1.0.1 =
 * Minor code improvements
 
