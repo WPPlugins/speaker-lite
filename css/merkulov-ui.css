@@ -1,4 +1,5 @@
-@import url(https://fonts.googleapis.com/icon?family=Material+Icons);.mdc-typography {
+@import url(https://fonts.googleapis.com/icon?family=Material+Icons);@charset "UTF-8";
+.mdc-typography {
   font-family: Roboto, sans-serif;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased; }
@@ -4811,46 +4812,38 @@ button.mdp-button-img {
   .mdc-switch__thumb-underlay.mdc-ripple-upgraded {
     --mdc-ripple-fg-opacity: 0.24; }
 
-.mdc-switch.mdc-switch--checked .mdc-switch__track {
-  background-color: #0274e6;
-  border-color: #0274e6; }
-
-.mdc-switch.mdc-switch--checked .mdc-switch__thumb {
-  background-color: #0274e6;
-  border-color: #0274e6; }
-
-.mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay::before, .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay::after {
-  background-color: #0274e6; }
-
-.mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:hover::before {
-  opacity: 0.04; }
-
-.mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay.mdc-ripple-upgraded--background-focused::before, .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:not(.mdc-ripple-upgraded):focus::before {
-  transition-duration: 75ms;
-  opacity: 0.12; }
-
-.mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:not(.mdc-ripple-upgraded)::after {
-  transition: opacity 150ms linear; }
-
-.mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:not(.mdc-ripple-upgraded):active::after {
-  transition-duration: 75ms;
-  opacity: 0.12; }
-
-.mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay.mdc-ripple-upgraded {
-  --mdc-ripple-fg-opacity: 0.12; }
-
-.mdc-switch input[type=checkbox] {
-  width: 68px !important;
-  height: 48px !important;
-  margin: 0 !important;
-  cursor: pointer !important; }
-
-.mdc-switch .mdc-switch__track {
-  height: 8px;
-  opacity: .2; }
-
-.mdc-switch .mdc-switch__thumb-underlay {
-  margin-top: -3px; }
+.mdc-switch {
+  margin-top: 22px; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__track {
+    background-color: #0274e6;
+    border-color: #0274e6; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__thumb {
+    background-color: #0274e6;
+    border-color: #0274e6; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay::before, .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay::after {
+    background-color: #0274e6; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:hover::before {
+    opacity: 0.04; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay.mdc-ripple-upgraded--background-focused::before, .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:not(.mdc-ripple-upgraded):focus::before {
+    transition-duration: 75ms;
+    opacity: 0.12; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:not(.mdc-ripple-upgraded)::after {
+    transition: opacity 150ms linear; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay:not(.mdc-ripple-upgraded):active::after {
+    transition-duration: 75ms;
+    opacity: 0.12; }
+  .mdc-switch.mdc-switch--checked .mdc-switch__thumb-underlay.mdc-ripple-upgraded {
+    --mdc-ripple-fg-opacity: 0.12; }
+  .mdc-switch input[type=checkbox] {
+    width: 68px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    cursor: pointer !important; }
+  .mdc-switch .mdc-switch__track {
+    height: 8px;
+    opacity: .2; }
+  .mdc-switch .mdc-switch__thumb-underlay {
+    margin-top: -3px; }
 
 .mdc-switch-label {
   font-family: Roboto, sans-serif;
@@ -5254,6 +5247,42 @@ body .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-labe
   position: absolute;
   top: 22px;
   right: 22px; }
+
+/**
+  Changelogs */
+.mdc-changelog {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  margin-top: 1.5em;
+  padding-top: 2em; }
+  .mdc-changelog h4 {
+    font-family: "Roboto", sans-serif;
+    color: rgba(10, 33, 56, 0.87);
+    font-size: 1.1em;
+    font-weight: 500; }
+  .mdc-changelog ul {
+    margin-bottom: 1.5em; }
+  .mdc-changelog li {
+    display: flex;
+    align-items: center;
+    line-height: 1.5;
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
+    color: rgba(10, 33, 56, 0.87);
+    margin-bottom: .5em; }
+    .mdc-changelog li::before {
+      margin-right: .5em;
+      display: inline-block;
+      font-size: 1.6em;
+      line-height: 1;
+      content: "•"; }
+    .mdc-changelog li.mdp-added::before {
+      color: #820263; }
+    .mdc-changelog li.mdp-fixed::before {
+      color: #98CE00; }
+    .mdc-changelog li.mdp-changed::before {
+      color: #4ECDC4; }
+    .mdc-changelog li.mdp-removed::before {
+      color: #CC444B; }
 
 /**
   Period Picker */
@@ -7244,7 +7273,7 @@ ul.mdc-nav-sub {
   /* @alternate */
   background-color: var(--mdc-theme-primary, #0274e6); }
 
-@-webkit-keyframes mdc-checkbox-fade-in-background-ua9e8e2be {
+@-webkit-keyframes mdc-checkbox-fade-in-background-u9f87e479 {
   0% {
     border-color: rgba(10, 33, 56, 0.54);
     background-color: transparent; }
@@ -7256,7 +7285,7 @@ ul.mdc-nav-sub {
     /* @alternate */
     background-color: var(--mdc-theme-primary, #0274e6); } }
 
-@keyframes mdc-checkbox-fade-in-background-ua9e8e2be {
+@keyframes mdc-checkbox-fade-in-background-u9f87e479 {
   0% {
     border-color: rgba(10, 33, 56, 0.54);
     background-color: transparent; }
@@ -7268,7 +7297,7 @@ ul.mdc-nav-sub {
     /* @alternate */
     background-color: var(--mdc-theme-primary, #0274e6); } }
 
-@-webkit-keyframes mdc-checkbox-fade-out-background-ua9e8e2be {
+@-webkit-keyframes mdc-checkbox-fade-out-background-u9f87e479 {
   0%,
   80% {
     border-color: #0274e6;
@@ -7281,7 +7310,7 @@ ul.mdc-nav-sub {
     border-color: rgba(10, 33, 56, 0.54);
     background-color: transparent; } }
 
-@keyframes mdc-checkbox-fade-out-background-ua9e8e2be {
+@keyframes mdc-checkbox-fade-out-background-u9f87e479 {
   0%,
   80% {
     border-color: #0274e6;
@@ -7297,14 +7326,14 @@ ul.mdc-nav-sub {
 .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-unchecked-checked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background, .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-unchecked-indeterminate .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-unchecked-checked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-unchecked-indeterminate .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background {
-  -webkit-animation-name: mdc-checkbox-fade-in-background-ua9e8e2be;
-          animation-name: mdc-checkbox-fade-in-background-ua9e8e2be; }
+  -webkit-animation-name: mdc-checkbox-fade-in-background-u9f87e479;
+          animation-name: mdc-checkbox-fade-in-background-u9f87e479; }
 
 .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-checked-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background, .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-indeterminate-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-checked-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-indeterminate-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background {
-  -webkit-animation-name: mdc-checkbox-fade-out-background-ua9e8e2be;
-          animation-name: mdc-checkbox-fade-out-background-ua9e8e2be; }
+  -webkit-animation-name: mdc-checkbox-fade-out-background-u9f87e479;
+          animation-name: mdc-checkbox-fade-out-background-u9f87e479; }
 
 .mdc-list {
   color: #0A2138; }

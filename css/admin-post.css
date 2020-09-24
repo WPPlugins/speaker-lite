@@ -3,7 +3,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.0.2
+ * @version         1.0.3
  * @copyright       Copyright (C) 2018 - 2020 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -86,7 +86,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.0.2
+ * @version         1.0.3
  * @copyright       Copyright (C) 2018 - 2020 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -402,8 +402,6 @@ body:not(.wp-admin) .et-db #et-boc .et-l .mdp-speaker-lite-box.bottom-fixed {
           box-shadow: 0 0 2px #0274e6; }
         #mdp-speaker-lite-speech-template-editor-box div.mdp-side-panel > main .mdp-input::-moz-placeholder {
           color: #c3c5c7; }
-        #mdp-speaker-lite-speech-template-editor-box div.mdp-side-panel > main .mdp-input::-ms-input-placeholder {
-          color: #c3c5c7; }
         #mdp-speaker-lite-speech-template-editor-box div.mdp-side-panel > main .mdp-input::placeholder {
           color: #c3c5c7; }
       #mdp-speaker-lite-speech-template-editor-box div.mdp-side-panel > main .mdp-helper-text {
@@ -710,17 +708,6 @@ body:not(.wp-admin) .et-db #et-boc .et-l .mdp-speaker-lite-box.bottom-fixed {
     .mdp-speaker-lite-st-controls .mdc-icon-button:hover, .mdp-speaker-lite-st-controls .mdc-icon-button:focus {
       opacity: 1; }
 
-/**
- * Create an audio version of your posts, with a selection of more than 120+ voices across more than 30 languages and variants.
- * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
- *
- * @encoding        UTF-8
- * @version         1.0.2
- * @copyright       Copyright (C) 2018 - 2020 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
- * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
- * @support         help@merkulov.design
- **/
 #mdp-speaker-lite-element-form {
   content: '';
   position: fixed;
@@ -773,17 +760,6 @@ body:not(.wp-admin) .et-db #et-boc .et-l .mdp-speaker-lite-box.bottom-fixed {
     width: 100%;
     height: 100%;
     overflow: auto;
-    /**
- * Create an audio version of your posts, with a selection of more than 120+ voices across more than 30 languages and variants.
- * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
- *
- * @encoding        UTF-8
- * @version         1.0.2
- * @copyright       Copyright (C) 2018 - 2020 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
- * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
- * @support         help@merkulov.design
- **/
     /* Responsiveness */ }
     #mdp-speaker-lite-element-form .mdp-element-form > div {
       padding: 56px 56px 128px 56px;

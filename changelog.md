@@ -1,6 +1,12 @@
 ### Changelog
 
-#### **1.0.2** – 7 August 2020
+#### **1.0.3** – 25 September 2020
+
++ Updated Google Cloud text-to-speech libraries up to 1.2
+
+---
+
+#### **1.0.2** – 13 August 2020
 
 + Added new language Yue Chinese (yue-HK) and 4 voices for it
 
