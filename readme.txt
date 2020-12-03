@@ -3,9 +3,9 @@ Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
 Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech, listen, read, text-to-speech, post audio, player
 Requires at least: 4.4
-Tested up to: 5.5
+Tested up to: 5.6
 Requires PHP: 7.1
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -117,10 +117,13 @@ Google provides a free quota of 4 million characters every month. If your websit
 3. **Custom Post Types** Speaker Pro can work with Custom Post Types of WordPress
 4. **Custom CSS** Unlimited possibilities of CSS customization
 5. **Assignments** Flexibly bind the plug-in to any WordPress entity
-6. **Status** View the ыукмук status and find out about the latest updates
+6. **Status** View the server status and find out about the latest updates
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.0.4 =
+* Improved compatibility with WordPress 5.6
 
 = 1.0.3 =
 * Updated Google Cloud text-to-speech libraries up to 1.2

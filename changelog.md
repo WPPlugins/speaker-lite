@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.0.4** – 3 December 2020
+
++ Improved compatibility with WordPress 5.6
+
+---
+
 #### **1.0.3** – 25 September 2020
 
 + Updated Google Cloud text-to-speech libraries up to 1.2
