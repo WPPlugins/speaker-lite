@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.0.5** – 6 January 2021
+
++ Added Romanian language (ro-RO) and 1 voices for it
+
+---
+
 #### **1.0.4** – 3 December 2020
 
 + Improved compatibility with WordPress 5.6

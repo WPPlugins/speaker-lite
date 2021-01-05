@@ -506,9 +506,6 @@ input + .colorpicker--inline, select + .colorpicker--inline, textarea + .colorpi
   transition: border 0.2s ease-in-out;
   background: #fff; }
 
-.colorpicker-default__hex-input::-webkit-input-placeholder, .colorpicker-default__r-input::-webkit-input-placeholder, .colorpicker-default__g-input::-webkit-input-placeholder, .colorpicker-default__b-input::-webkit-input-placeholder, .colorpicker-default__a-input::-webkit-input-placeholder {
-  color: #939daa; }
-
 .colorpicker-default__hex-input::-webkit-input-placeholder, .colorpicker-default__r-input::-webkit-input-placeholder, .colorpicker-default__g-input::-webkit-input-placeholder, .colorpicker-default__b-input::-webkit-input-placeholder, .colorpicker-default__a-input::-webkit-input-placeholder, .colorpicker-default__hex-input:-ms-input-placeholder, .colorpicker-default__r-input:-ms-input-placeholder, .colorpicker-default__g-input:-ms-input-placeholder, .colorpicker-default__b-input:-ms-input-placeholder, .colorpicker-default__a-input:-ms-input-placeholder, .colorpicker-default__hex-input::-ms-input-placeholder, .colorpicker-default__r-input::-ms-input-placeholder, .colorpicker-default__g-input::-ms-input-placeholder, .colorpicker-default__b-input::-ms-input-placeholder, .colorpicker-default__a-input::-ms-input-placeholder, .colorpicker-default__hex-input::placeholder, .colorpicker-default__r-input::placeholder, .colorpicker-default__g-input::placeholder, .colorpicker-default__b-input::placeholder, .colorpicker-default__a-input::placeholder {
   color: #939daa; }
 
@@ -2568,11 +2565,6 @@ a.mdc-list-item {
   -webkit-appearance: none;
      -moz-appearance: none;
           appearance: none; }
-  .mdc-text-field__input::-webkit-input-placeholder {
-    -webkit-transition: opacity 67ms cubic-bezier(0.4, 0, 0.2, 1);
-    transition: opacity 67ms cubic-bezier(0.4, 0, 0.2, 1);
-    opacity: 0;
-    color: rgba(10, 33, 56, 0.54); }
   .mdc-text-field__input::-moz-placeholder {
     -moz-transition: opacity 67ms cubic-bezier(0.4, 0, 0.2, 1);
     transition: opacity 67ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -2587,10 +2579,6 @@ a.mdc-list-item {
     transition: opacity 67ms cubic-bezier(0.4, 0, 0.2, 1);
     opacity: 0;
     color: rgba(10, 33, 56, 0.54); }
-  .mdc-text-field--fullwidth .mdc-text-field__input::-webkit-input-placeholder, .mdc-text-field--no-label .mdc-text-field__input::-webkit-input-placeholder, .mdc-text-field--focused .mdc-text-field__input::-webkit-input-placeholder {
-    transition-delay: 40ms;
-    transition-duration: 110ms;
-    opacity: 1; }
   .mdc-text-field--fullwidth .mdc-text-field__input::-moz-placeholder, .mdc-text-field--no-label .mdc-text-field__input::-moz-placeholder, .mdc-text-field--focused .mdc-text-field__input::-moz-placeholder {
     transition-delay: 40ms;
     transition-duration: 110ms;
@@ -4857,6 +4845,9 @@ button.mdp-button-img {
 .mdc-text-left {
   text-align: left; }
 
+.mdc-switcher-helper {
+  padding-left: 36px; }
+
 .mdc-system-requirements {
   font-family: "Roboto", sans-serif; }
   .mdc-system-requirements .mdc-system-requirements-table {
@@ -6505,6 +6496,44 @@ body .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-labe
     color: white; }
 
 /* @end */
+.chosen-container ul:not(.chosen-results) {
+  border-radius: 8px;
+  border: 1px solid #d3d7db; }
+
+.chosen-container ul.chosen-results {
+  padding: 10px; }
+  .chosen-container ul.chosen-results li {
+    border-radius: 4px;
+    font-size: 14px; }
+    .chosen-container ul.chosen-results li:not(.result-selected):hover, .chosen-container ul.chosen-results li.highlighted {
+      background: #e1effc;
+      color: #0274e6; }
+
+.chosen-container-multi .chosen-choices {
+  padding: 8px 12px;
+  flex-wrap: wrap; }
+  .chosen-container-multi .chosen-choices li.search-choice {
+    color: #0274e6;
+    background: #e1effc;
+    font-size: 14px;
+    flex-direction: row-reverse;
+    border-radius: 5px;
+    box-shadow: none; }
+    .chosen-container-multi .chosen-choices li.search-choice a.search-choice-close {
+      width: 0;
+      transition: .4s; }
+    .chosen-container-multi .chosen-choices li.search-choice:hover {
+      background: #ff495c;
+      color: white; }
+    .chosen-container-multi .chosen-choices li.search-choice span {
+      padding-right: 2px;
+      white-space: nowrap; }
+    .chosen-container-multi .chosen-choices li.search-choice .search-choice-close {
+      margin-top: 1px; }
+    .chosen-container-multi .chosen-choices li.search-choice:hover a.search-choice-close {
+      width: 14px;
+      transition: .4s; }
+
 /**
   IconPicker */
 body:not(.mdc-disable) .mdc-icon-field-helper-text {
@@ -7273,7 +7302,7 @@ ul.mdc-nav-sub {
   /* @alternate */
   background-color: var(--mdc-theme-primary, #0274e6); }
 
-@-webkit-keyframes mdc-checkbox-fade-in-background-u9f87e479 {
+@-webkit-keyframes mdc-checkbox-fade-in-background-ub65c9cd4 {
   0% {
     border-color: rgba(10, 33, 56, 0.54);
     background-color: transparent; }
@@ -7285,7 +7314,7 @@ ul.mdc-nav-sub {
     /* @alternate */
     background-color: var(--mdc-theme-primary, #0274e6); } }
 
-@keyframes mdc-checkbox-fade-in-background-u9f87e479 {
+@keyframes mdc-checkbox-fade-in-background-ub65c9cd4 {
   0% {
     border-color: rgba(10, 33, 56, 0.54);
     background-color: transparent; }
@@ -7297,7 +7326,7 @@ ul.mdc-nav-sub {
     /* @alternate */
     background-color: var(--mdc-theme-primary, #0274e6); } }
 
-@-webkit-keyframes mdc-checkbox-fade-out-background-u9f87e479 {
+@-webkit-keyframes mdc-checkbox-fade-out-background-ub65c9cd4 {
   0%,
   80% {
     border-color: #0274e6;
@@ -7310,7 +7339,7 @@ ul.mdc-nav-sub {
     border-color: rgba(10, 33, 56, 0.54);
     background-color: transparent; } }
 
-@keyframes mdc-checkbox-fade-out-background-u9f87e479 {
+@keyframes mdc-checkbox-fade-out-background-ub65c9cd4 {
   0%,
   80% {
     border-color: #0274e6;
@@ -7326,14 +7355,14 @@ ul.mdc-nav-sub {
 .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-unchecked-checked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background, .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-unchecked-indeterminate .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-unchecked-checked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-unchecked-indeterminate .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background {
-  -webkit-animation-name: mdc-checkbox-fade-in-background-u9f87e479;
-          animation-name: mdc-checkbox-fade-in-background-u9f87e479; }
+  -webkit-animation-name: mdc-checkbox-fade-in-background-ub65c9cd4;
+          animation-name: mdc-checkbox-fade-in-background-ub65c9cd4; }
 
 .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-checked-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background, .mdc-data-table__header-row-checkbox.mdc-checkbox--anim-indeterminate-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-checked-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background,
 .mdc-data-table__row-checkbox.mdc-checkbox--anim-indeterminate-unchecked .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background {
-  -webkit-animation-name: mdc-checkbox-fade-out-background-u9f87e479;
-          animation-name: mdc-checkbox-fade-out-background-u9f87e479; }
+  -webkit-animation-name: mdc-checkbox-fade-out-background-ub65c9cd4;
+          animation-name: mdc-checkbox-fade-out-background-ub65c9cd4; }
 
 .mdc-list {
   color: #0A2138; }
