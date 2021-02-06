@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.0.1
- * @copyright       Copyright (C) 2018 - 2020 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.0.6
+ * @copyright       Copyright (C) 2018 - 2021 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -634,7 +634,7 @@ final class SpeakerCaster {
 			<div class="mdp-speaker-lite-box <?php echo esc_attr( $classes ); ?>"
 			     style="background: <?php echo Settings::get_instance()->options[ 'style' ] === "speaker-lite-browser-default" ? 'none' : esc_attr( Settings::get_instance()->options['bgcolor'] ); ?>">
 				<div>
-					<?php echo do_shortcode( '[audio src="' . $audio_url . '"]' ); ?>
+					<?php echo do_shortcode( '[audio src="' . $audio_url . '" preload="metadata"]' ); ?>
 				</div>
 			</div>
 
@@ -856,7 +856,7 @@ final class SpeakerCaster {
         <div class="mdp-speaker-lite-box <?php echo esc_attr( Settings::get_instance()->options['position'] ); ?> <?php echo esc_attr( Settings::get_instance()->options['style'] ); ?>"
              style="background: <?php echo esc_attr( Settings::get_instance()->options['bgcolor'] ); ?>">
             <div>
-				<?php echo do_shortcode( '[audio src="' . $audio_url . '"]' ); ?>
+				<?php echo do_shortcode( '[audio src="' . $audio_url . '" preload="metadata"]' ); ?>
             </div>
         </div>
         <div class="mdp-speaker-lite-audio-info">

@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.0.6** - 6 February 2021
+
++ Added loading audio metadata
+
+---
+
 #### **1.0.5** – 6 January 2021
 
 + Added Romanian language (ro-RO) and 1 voices for it
