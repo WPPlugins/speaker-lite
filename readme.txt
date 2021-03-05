@@ -3,9 +3,9 @@ Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
 Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech, listen, read, text-to-speech, post audio, player
 Requires at least: 4.4
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 7.1
-Stable tag: 1.0.6
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -121,6 +121,18 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.1.0 =
+* Improved compatibility with WordPress 5.7
+* Upgraded firebase/php-jwt (v5.2.0 => v5.2.1)
+* Upgraded guzzlehttp/psr7 (1.6.1 => 1.7.0)
+* Upgraded guzzlehttp/promises (v1.3.1 => 1.4.0)
+* Upgraded grpc/grpc (1.30.0 => 1.36.0)
+* Upgraded google/protobuf (v3.13.0 => v3.15.5)
+* Upgraded guzzlehttp/guzzle (7.1.0 => 7.2.0)
+* Upgraded google/auth (v1.13.0 => v1.15.0)
+* Upgraded google/gax (1.4.0 => 1.7.0)
+* Upgraded google/cloud-text-to-speech (v1.2.0 => v1.2.4)
 
 = 1.0.6 =
 * Added loading audio metadata

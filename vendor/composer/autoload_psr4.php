@@ -21,6 +21,7 @@ return array(
     'Google\\' => array($vendorDir . '/google/common-protos/src'),
     'GPBMetadata\\Google\\Protobuf\\' => array($vendorDir . '/google/protobuf/src/GPBMetadata/Google/Protobuf'),
     'GPBMetadata\\Google\\Cloud\\Texttospeech\\' => array($vendorDir . '/google/cloud-text-to-speech/metadata'),
-    'GPBMetadata\\Google\\' => array($vendorDir . '/google/common-protos/metadata', $vendorDir . '/google/gax/metadata'),
+    'GPBMetadata\\Google\\' => array($vendorDir . '/google/common-protos/metadata'),
+    'GPBMetadata\\ApiCore\\' => array($vendorDir . '/google/gax/metadata/ApiCore'),
     'Firebase\\JWT\\' => array($vendorDir . '/firebase/php-jwt/src'),
 );

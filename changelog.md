@@ -1,5 +1,20 @@
 ### Changelog
 
+#### **1.1.0** - 5 March 2021
+
++ Improved compatibility with WordPress 5.7
++ Upgraded firebase/php-jwt (v5.2.0 => v5.2.1)
++ Upgraded guzzlehttp/psr7 (1.6.1 => 1.7.0)
++ Upgraded guzzlehttp/promises (v1.3.1 => 1.4.0)
++ Upgraded grpc/grpc (1.30.0 => 1.36.0)
++ Upgraded google/protobuf (v3.13.0 => v3.15.5)
++ Upgraded guzzlehttp/guzzle (7.1.0 => 7.2.0)
++ Upgraded google/auth (v1.13.0 => v1.15.0)
++ Upgraded google/gax (1.4.0 => 1.7.0)
++ Upgraded google/cloud-text-to-speech (v1.2.0 => v1.2.4)
+
+---
+
 #### **1.0.6** - 6 February 2021
 
 + Added loading audio metadata
