@@ -5,7 +5,7 @@ Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech,
 Requires at least: 4.4
 Tested up to: 5.7
 Requires PHP: 7.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -121,6 +121,15 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.1.1 =
+* Added Unites States Spanish (Hispanoamericano) language and 6 voice
+* Added Catalan (Spain) language and 1 standard female voice
+* Added Afrikaans (South Africa) language and 1 standard female voice
+* Added Bulgarian (Български) language and 1 standard female voice
+* Added Latvian (Latvietis) language and 1 standard male voice
+* Added Serbian (Cрпски) language and 1 standard female voice
+* Added Icelandic (Íslensk) language and 1 standard female voice
 
 = 1.1.0 =
 * Improved compatibility with WordPress 5.7

@@ -1,5 +1,17 @@
 ### Changelog
 
+#### **1.1.1** - 9 April 2021
+
++ Added Unites States Spanish (Hispanoamericano) language and 6 voice
++ Added Catalan (Spain) language and 1 standard female voice
++ Added Afrikaans (South Africa) language and 1 standard female voice
++ Added Bulgarian (Български) language and 1 standard female voice
++ Added Latvian (Latvietis) language and 1 standard male voice
++ Added Serbian (Cрпски) language and 1 standard female voice
++ Added Icelandic (Íslensk) language and 1 standard female voice
+
+---
+
 #### **1.1.0** - 5 March 2021
 
 + Improved compatibility with WordPress 5.7
