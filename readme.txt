@@ -4,8 +4,8 @@ Donate link: https://1.envato.market/speaker-buy
 Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech, listen, read, text-to-speech, post audio, player
 Requires at least: 4.4
 Tested up to: 5.7
-Requires PHP: 7.1
-Stable tag: 1.1.1
+Requires PHP: 7.2
+Stable tag: 1.1.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -121,6 +121,10 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.1.2 =
+* Added Malay (Malaysia) language and 4 voices
++ Added Dutch (Belgium) language and 4 voices
 
 = 1.1.1 =
 * Added Unites States Spanish (Hispanoamericano) language and 6 voice

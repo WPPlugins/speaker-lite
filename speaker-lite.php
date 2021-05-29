@@ -4,12 +4,13 @@
  * Plugin URI: https://speaker-lite.merkulov.design/
  * Description: Create an audio version of your posts, with a selection of more than 120+ voices across more than 30+ languages and variants.
  * Author: Merkulove
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author URI: https://1.envato.market/cc-merkulove
- * Requires PHP: 7.1
+ * Requires PHP: 7.2
  * Requires at least: 3.0
  * Tested up to: 5.7
  * Text Domain: speaker-lite
+ * Domain Path: /languages
  **/
 
 /**

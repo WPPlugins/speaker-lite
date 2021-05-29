@@ -569,6 +569,8 @@ final class SettingsFields {
             'sr-RS'  => 'Serbian (Cрпски)',
             'is-IS'  => 'Icelandic (Íslensk)',
             'es-US'  => 'US Spanish (Hispanoamericano)',
+			'ms-MY'  => 'Malay (Malaysia)',
+			'nl-BE'  => 'Dutch (Belgium)'
 		];
 
 		/** If we inside, this means that a new language has added. */

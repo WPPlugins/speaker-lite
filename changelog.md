@@ -1,5 +1,10 @@
 ### Changelog
 
+#### **1.1.2** - 29 May 2021
+
++ Added Malay (Malaysia) language and 4 voices
++ Added Dutch (Belgium) language and 4 voices
+
 #### **1.1.1** - 9 April 2021
 
 + Added Unites States Spanish (Hispanoamericano) language and 6 voice
