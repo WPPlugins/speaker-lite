@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.1
+ * @version         1.1.2
  * @copyright       Copyright (C) 2018 - 2021 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -570,7 +570,8 @@ final class SettingsFields {
             'is-IS'  => 'Icelandic (Íslensk)',
             'es-US'  => 'US Spanish (Hispanoamericano)',
 			'ms-MY'  => 'Malay (Malaysia)',
-			'nl-BE'  => 'Dutch (Belgium)'
+			'nl-BE'  => 'Dutch (Belgium)',
+			'pa-IN'  => 'Punjabi (India)'
 		];
 
 		/** If we inside, this means that a new language has added. */

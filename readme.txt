@@ -3,9 +3,9 @@ Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
 Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech, listen, read, text-to-speech, post audio, player
 Requires at least: 4.4
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 7.2
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,7 +78,7 @@ Go [PRO](https://1.envato.market/speaker-buy).
 = Minimum Requirements =
 
 * WordPress 4.4 or greater
-* PHP version 5.6 or greater
+* PHP version 7.2 or greater
 * MySQL version 5.0 or greater
 
 = Recommended Hosting Requirements =
@@ -121,6 +121,10 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.1.3 =
+* Improved compatibility with WordPress 5.8
+* Added Punjabi (India) language and 8 voices
 
 = 1.1.2 =
 * Added Malay (Malaysia) language and 4 voices

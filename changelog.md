@@ -1,9 +1,18 @@
 ### Changelog
 
+#### **1.1.3** – 13 July 2021
+
++ Improved compatibility with WordPress 5.8
++ Added Punjabi (India) language and 8 voices
+
+---
+
 #### **1.1.2** - 29 May 2021
 
 + Added Malay (Malaysia) language and 4 voices
 + Added Dutch (Belgium) language and 4 voices
+
+---
 
 #### **1.1.1** - 9 April 2021
 
