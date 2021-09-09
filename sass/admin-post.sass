@@ -3,7 +3,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.1
+ * @version         1.1.4
  * @copyright       Copyright (C) 2018 - 2021 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)

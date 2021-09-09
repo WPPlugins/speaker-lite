@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.1.4** – 9 September 2021
+
++ Improved compatibility with PHP 8
+
+---
+
 #### **1.1.3** – 13 July 2021
 
 + Improved compatibility with WordPress 5.8
