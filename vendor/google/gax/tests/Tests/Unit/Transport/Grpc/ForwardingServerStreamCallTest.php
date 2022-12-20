@@ -37,7 +37,7 @@ use Google\ApiCore\Transport\Grpc\ForwardingServerStreamingCall;
 use Grpc\ServerStreamingCall;
 use PHPUnit\Framework\TestCase;
 
-class ForwardingServerStreamCallTest extends TestCase
+class ForwardingServerStreamingCallTest extends TestCase
 {
     use TestTrait;
 

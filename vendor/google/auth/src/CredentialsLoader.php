@@ -21,6 +21,8 @@ use Google\Auth\Credentials\InsecureCredentials;
 use Google\Auth\Credentials\ServiceAccountCredentials;
 use Google\Auth\Credentials\UserRefreshCredentials;
 use GuzzleHttp\ClientInterface;
+use Merkulove\SpeakerLite;
+use Merkulove\SpeakerLite\Settings;
 
 /**
  * CredentialsLoader contains the behaviour used to locate and find default
@@ -85,9 +87,8 @@ abstract class CredentialsLoader implements
      */
     public static function fromEnv()
     {
-
         /** Try load api key from Speaker plugin settings first. */
-        $dnd_api_key = \Merkulove\SpeakerLite\Settings::get_instance()->options['dnd-api-key'];
+	    $dnd_api_key = Settings::get_instance()->options['dnd-api-key'];
         if ( $dnd_api_key ) {
             return json_decode( base64_decode( $dnd_api_key ), true );
         }
@@ -138,29 +139,20 @@ abstract class CredentialsLoader implements
      * @param string|array $scope the scope of the access request, expressed
      *        either as an Array or as a space-delimited String.
      * @param array $jsonKey the JSON credentials.
-     * @param string|array $defaultScope The default scope to use if no
-     *   user-defined scopes exist, expressed either as an Array or as a
-     *   space-delimited string.
-     *
      * @return ServiceAccountCredentials|UserRefreshCredentials
      */
-    public static function makeCredentials(
-        $scope,
-        array $jsonKey,
-        $defaultScope = null
-    ) {
+    public static function makeCredentials($scope, array $jsonKey)
+    {
         if (!array_key_exists('type', $jsonKey)) {
             throw new \InvalidArgumentException('json key is missing the type field');
         }
 
         if ($jsonKey['type'] == 'service_account') {
-            // Do not pass $defaultScope to ServiceAccountCredentials
             return new ServiceAccountCredentials($scope, $jsonKey);
         }
 
         if ($jsonKey['type'] == 'authorized_user') {
-            $anyScope = $scope ?: $defaultScope;
-            return new UserRefreshCredentials($anyScope, $jsonKey);
+            return new UserRefreshCredentials($scope, $jsonKey);
         }
 
         throw new \InvalidArgumentException('invalid value in the type field');
@@ -243,7 +235,7 @@ abstract class CredentialsLoader implements
     ) {
         if (isset($metadata[self::AUTH_METADATA_KEY])) {
             // Auth metadata has already been set
-            return $metadata;
+            return $metdadata;
         }
         $result = $this->fetchAuthToken($httpHandler);
         if (!isset($result['access_token'])) {

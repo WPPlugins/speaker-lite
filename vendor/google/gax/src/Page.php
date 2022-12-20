@@ -33,7 +33,6 @@ namespace Google\ApiCore;
 
 use Generator;
 use Google\Protobuf\Internal\Message;
-use Google\Protobuf\Internal\MapField;
 use IteratorAggregate;
 
 /**
@@ -173,13 +172,8 @@ class Page implements IteratorAggregate
     public function getIterator()
     {
         $resourcesGetMethod = $this->pageStreamingDescriptor->getResourcesGetMethod();
-        $items = $this->getResponseObject()->$resourcesGetMethod();
-        foreach ($items as $key => $element) {
-            if ($items instanceof MapField) {
-                yield $key => $element;
-            } else {
-                yield $element;
-            }
+        foreach ($this->getResponseObject()->$resourcesGetMethod() as $element) {
+            yield $element;
         }
     }
 

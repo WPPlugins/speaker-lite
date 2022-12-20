@@ -31,9 +31,9 @@ class Interceptor
         $method,
         $argument,
         $deserialize,
-        $continuation,
         array $metadata = [],
-        array $options = []
+        array $options = [],
+        $continuation
     ) {
         return $continuation($method, $argument, $deserialize, $metadata, $options);
     }
@@ -41,9 +41,9 @@ class Interceptor
     public function interceptStreamUnary(
         $method,
         $deserialize,
-        $continuation,
         array $metadata = [],
-        array $options = []
+        array $options = [],
+        $continuation
     ) {
         return $continuation($method, $deserialize, $metadata, $options);
     }
@@ -52,9 +52,9 @@ class Interceptor
         $method,
         $argument,
         $deserialize,
-        $continuation,
         array $metadata = [],
-        array $options = []
+        array $options = [],
+        $continuation
     ) {
         return $continuation($method, $argument, $deserialize, $metadata, $options);
     }
@@ -62,9 +62,9 @@ class Interceptor
     public function interceptStreamStream(
         $method,
         $deserialize,
-        $continuation,
         array $metadata = [],
-        array $options = []
+        array $options = [],
+        $continuation
     ) {
         return $continuation($method, $deserialize, $metadata, $options);
     }

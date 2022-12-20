@@ -4,11 +4,11 @@
  * Plugin URI: https://speaker-lite.merkulov.design/
  * Description: Create an audio version of your posts, with a selection of more than 120+ voices across more than 30+ languages and variants.
  * Author: Merkulove
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author URI: https://1.envato.market/cc-merkulove
  * Requires PHP: 7.2
- * Requires at least: 3.0
- * Tested up to: 5.8
+ * Requires at least: 5.0
+ * Tested up to: 6.1
  * Text Domain: speaker-lite
  * Domain Path: /languages
  **/
@@ -18,8 +18,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.4
- * @copyright       Copyright (C) 2018 - 2021 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.1.5
+ * @copyright       Copyright (C) 2018 - 2022 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design

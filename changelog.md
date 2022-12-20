@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.1.5** – 9 September 2021
+
++ Fixed Fatal Error on plugin activation
+
+---
+
 #### **1.1.4** – 9 September 2021
 
 + Improved compatibility with PHP 8
