@@ -3,13 +3,13 @@ Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
 Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech, listen, read, text-to-speech, post audio, player
 Requires at least: 4.4
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 7.2
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Speaker Lite is a WordPress Plugin designed to converts website page content to human-like speech on more than 120 voices across 30+ languages
+Speaker Lite is a WordPress Plugin designed to converts website page content to human-like speech on more than 400 voices across 40+ languages
 
 == Description ==
 
@@ -17,7 +17,7 @@ Speaker Lite is a WordPress Plugin designed to converts website page content to 
 
 Visit [Live Demo](https://speaker.merkulov.design/lite)
 
-The Speaker Lite WordPress Plugin converts text into human-like speech in more than 120 voices across 30+ languages and variants. It applies groundbreaking research in speech synthesis (WaveNet) and Google’s robust neural networks to deliver high-fidelity audio.
+The Speaker Lite WordPress Plugin converts text into human-like speech in more than 400 voices across 40+ languages and variants. It applies groundbreaking research in speech synthesis (WaveNet) and Google’s robust neural networks to deliver high-fidelity audio.
 This product has been tested and is fully compatible with all popular WordPress editors. Incredibly flexible plugin settings allow you to enable/disable it on different pages; for different user groups; on different devices(mobile, tablet, desktop).
 
 For tutorials visit our [Online Documentation](https://docs.merkulov.design/speaker-lite).
@@ -25,10 +25,10 @@ For tutorials visit our [Online Documentation](https://docs.merkulov.design/spea
 = Key Features of Speaker Lite =
 
 * Powered by Google Cloud Platform​
-* 30+ Languages Includes
+* 40+ Languages Includes
 * Supported Basic SSML
 * Customizable speech speed and pitch
-* More than 120 human-like voices
+* More than 400 human-like voices
 * Custom pauses
 * Compatible with all Modern Browsers
 * Includes exclusive access to WaveNet technology
@@ -104,7 +104,7 @@ You get a free version of Text-to-Speech [plugin](http://speaker.merkulov.design
 
 = What language are supported? =
 
-The Speaker Lite supports all the Standard voice types listed in the [Google Cloud](https://cloud.google.com/text-to-speech/docs/voices). These are more than 120 voices across 30+ languages and variants. The list of languages is constantly updated. In addition, the synthesis of existing languages is constantly being updated and improved.
+The Speaker Lite supports all the Standard voice types listed in the [Google Cloud](https://cloud.google.com/text-to-speech/docs/voices). These are more than 400 voices across 40+ languages and variants. The list of languages is constantly updated. In addition, the synthesis of existing languages is constantly being updated and improved.
 
 = Do I have to pay Google? =
 
@@ -112,7 +112,7 @@ Google provides a free quota of 4 million characters every month. If your websit
 
 == Screenshots ==
 
-1. **Voice Settings** Choose one of 120+ votes and configure it for your website
+1. **Voice Settings** Choose one of 400+ votes and configure it for your website
 2. **Audio Player Styles** Settings visual display of players and their position on the page
 3. **Custom Post Types** Speaker Pro can work with Custom Post Types of WordPress
 4. **Custom CSS** Unlimited possibilities of CSS customization
@@ -121,6 +121,9 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.1.6 =
+* Fixed voices list issue
 
 = 1.1.5 =
 * Fixed Fatal Error on plugin activation

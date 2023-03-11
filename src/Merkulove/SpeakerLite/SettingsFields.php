@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.5
- * @copyright       Copyright (C) 2018 - 2021 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.1.6
+ * @copyright       Copyright (C) 2018 - 2023 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -502,120 +502,6 @@ final class SettingsFields {
 	}
 
 	/**
-	 * Return language name by code.
-	 *
-	 * @param $lang_code - Google language code.
-	 *
-	 * @since 1.0.0
-	 * @access public
-     *
-	 * @return string|false
-     *
-	 **/
-	public static function get_lang_by_code( $lang_code ) {
-
-		if ( is_object( $lang_code ) ) {
-			$lang_code = $lang_code[0];
-		}
-
-		/** @noinspection SpellCheckingInspection */
-		$languages = [
-			'da-DK'  => 'Danish (Dansk)',
-			'nl-NL'  => 'Dutch (Nederlands)',
-			'en-AU'  => 'English (Australian)',
-			'en-GB'  => 'English (UK)',
-			'en-US'  => 'English (US)',
-			'fr-CA'  => 'French Canada (Français)',
-			'fr-FR'  => 'French France (Français)',
-			'de-DE'  => 'German (Deutsch)',
-			'it-IT'  => 'Italian (Italiano)',
-			'ja-JP'  => 'Japanese (日本語)',
-			'ko-KR'  => 'Korean (한국어)',
-			'nb-NO'  => 'Norwegian (Norsk)',
-			'pl-PL'  => 'Polish (Polski)',
-			'pt-BR'  => 'Portuguese Brazil (Português)',
-			'pt-PT'  => 'Portuguese Portugal (Portugal)',
-			'ru-RU'  => 'Russian (Русский)',
-			'sk-SK'  => 'Slovak (Slovenčina)',
-			'es-ES'  => 'Spanish (Español)',
-			'sv-SE'  => 'Swedish (Svenska)',
-			'tr-TR'  => 'Turkish (Türkçe)',
-			'uk-UA'  => 'Ukrainian (Українська)',
-			'ar-XA'  => 'Arabic (العربية)',
-			'cs-CZ'  => 'Czech (Čeština)',
-			'el-GR'  => 'Greek (Ελληνικά)',
-			'en-IN'  => 'Indian English',
-			'fi-FI'  => 'Finnish (Suomi)',
-			'vi-VN'  => 'Vietnamese (Tiếng Việt)',
-			'id-ID'  => 'Indonesian (Bahasa Indonesia)',
-			'fil-PH' => 'Philippines (Filipino)',
-			'hi-IN'  => 'Hindi (हिन्दी)',
-			'hu-HU'  => 'Hungarian (Magyar)',
-			'cmn-CN' => 'Chinese (官话)',
-			'cmn-TW' => 'Taiwanese Mandarin (中文(台灣))',
-			'bn-IN' => 'Bengali (বাংলা)',
-			'gu-IN' => 'Gujarati (ગુજરાતી)',
-			'kn-IN' => 'Kannada (ಕನ್ನಡ)',
-			'ml-IN' => 'Malayalam (മലയാളം)',
-			'ta-IN' => 'Tamil (தமிழ்)',
-			'te-IN' => 'Telugu (తెలుగు)',
-			'th-TH'  => 'Thai (ภาษาไทย)',
-            'yue-HK' => 'Yue Chinese',
-            'ro-RO' => 'Romanian(Română)',
-            'ca-ES'  => 'Catalan (Català)',
-            'af-ZA'  => 'Afrikaans (South Africa)',
-            'bg-BG'  => 'Bulgarian (Български)',
-            'lv-LV'  => 'Latvian (Latvietis)',
-            'sr-RS'  => 'Serbian (Cрпски)',
-            'is-IS'  => 'Icelandic (Íslensk)',
-            'es-US'  => 'US Spanish (Hispanoamericano)',
-			'ms-MY'  => 'Malay (Malaysia)',
-			'nl-BE'  => 'Dutch (Belgium)',
-			'pa-IN'  => 'Punjabi (India)'
-		];
-
-		/** If we inside, this means that a new language has added. */
-		if ( ! array_key_exists( $lang_code, $languages ) ) {
-
-			return false;
-
-        }
-
-		return $languages[ $lang_code ];
-
-	}
-
-	/**
-	 * Render "New Languages" message.
-	 *
-	 * @return string
-	 * @since 1.0.0
-	 * @access public
-     *
-     * @return void|null
-	 **/
-	private static function show_new_languages_snackbar() {
-
-		/** Run only Once. */
-		static $already_run = false;
-		if ( $already_run === true ) { return; }
-		$already_run = true;
-
-		/** Render "New Languages" message. */
-		UI::get_instance()->render_snackbar(
-			esc_html__( 'There are new languages available. Update your copy of the Speaker plugin to ensure the best compatibility.', 'speaker-lite' ),
-			'error', // Type
-			-1, // Timeout
-			true, // Is Closable
-			[ [ 'caption' => 'Update Speaker', 'link' => 'https://1.envato.market/speaker' ] ] // Buttons
-		);
-
-        /** @noinspection UselessReturnInspection */
-        return;
-
-    }
-
-	/**
 	 * Return Voice Type.
 	 *
 	 * @param $lang_name - Google voice name.
@@ -626,13 +512,52 @@ final class SettingsFields {
 	 **/
 	public static function render_voice_type( $lang_name ) {
 
-		$pos = strpos( $lang_name, 'Wavenet' );
-
-		if ( $pos === false ) {
-			return '<img src="' . SpeakerLite::$url . 'images/standard.svg" alt="' . esc_attr( 'Standard' ) . '">' . esc_html( 'Standard' );
+		$wavenet = strpos( $lang_name, 'Wavenet' );
+		if ( $wavenet !== false ) {
+			return wp_sprintf(
+				'<img src="%s" alt="%s">%s',
+				SpeakerLite::$url . 'images/wavenet.svg',
+				esc_html__( 'WaveNet voice', 'speaker' ),
+				esc_html( 'WaveNet' )
+			);
 		}
 
-        return '<img src="' . SpeakerLite::$url . 'images/wavenet.svg" alt="' . esc_attr( 'WaveNet' ) . '">' . esc_html( 'WaveNet' );
+		$neural = strpos( $lang_name, 'Neural' );
+		if ( $neural !== false ) {
+			return wp_sprintf(
+				'<img src="%s" alt="%s">%s',
+				SpeakerLite::$url . 'images/neural.svg',
+				esc_html__( 'Neural2 voice', 'speaker' ),
+				esc_html( 'Neural2' )
+			);
+		}
+
+		$news = strpos( $lang_name, 'News' );
+		if ( $news !== false ) {
+			return wp_sprintf(
+				'<img src="%s" alt="%s">%s',
+				SpeakerLite::$url . 'images/news.svg',
+				esc_html__( 'News voice', 'speaker' ),
+				esc_html( 'News' )
+			);
+		}
+
+		$studio = strpos( $lang_name, 'Studio' );
+		if ( $studio !== false ) {
+			return wp_sprintf(
+				'<img src="%s" alt="%s">%s',
+				SpeakerLite::$url . 'images/studio.svg',
+				esc_html__( 'Studio voice', 'speaker' ),
+				esc_html( 'Studio' )
+			);
+		}
+
+		return wp_sprintf(
+			'<img src="%s" alt="%s">%s',
+			SpeakerLite::$url . 'images/standard.svg',
+			esc_html__( 'Standard voice', 'speaker' ),
+			esc_html( 'Standard' )
+		);
 
     }
 
@@ -645,13 +570,20 @@ final class SettingsFields {
      * @since 1.0.0
      * @access public
      **/
-    private function get_voice_type( $lang_name ) {
+    public static function get_voice_type( $lang_name, $strtolower = true ) {
 
-        if ( false === stripos( $lang_name, 'Wavenet' ) ) {
-            return 'standard';
+        $parts = explode( '-', $lang_name );
+
+        if ( is_array( $parts ) ) {
+
+            return isset( $parts[ 2 ] ) ?
+                $strtolower ?
+                    strtolower( $parts[ 2 ] ) :
+                    $parts[ 2 ] :
+                'unknown';
+
         }
-
-        return 'wavenet';
+        return 'unknown';
 
     }
 
@@ -777,7 +709,7 @@ final class SettingsFields {
 		$options[] = esc_html__( 'Select Language', 'speaker-lite' );
 		foreach ( $voices as $voice ) {
 
-			$lang = self::get_lang_by_code( $voice->getLanguageCodes() );
+			$lang = Language::get_lang_by_code( $voice->getLanguageCodes() );
 
 			/** Skip missing language. */
 			if ( false === $lang ) { continue; }
@@ -785,6 +717,7 @@ final class SettingsFields {
 			$options[$lang] = $lang;
 
 		}
+		ksort( $options ); // Sort by language name.
 
 		/** Render Language select. */
 		UI::get_instance()->render_select(
@@ -822,44 +755,84 @@ final class SettingsFields {
             <tbody>
 			<?php
 
-			foreach ( $voices as $voice ) : ?>
+			$rendered_voices = array();
+            $table = array();
 
-                <?php
-                    $lang_name = self::get_lang_by_code( $voice->getLanguageCodes() );
+			foreach ( $voices as $voice ) :
 
-                    /** Skip missing language. */
-                    if ( false === $lang_name ) { continue; }
+				/** Skip already rendered voices. */
+				if ( in_array( $voice->getName(), $rendered_voices ) ) {
+					continue;
+				} else {
+					$rendered_voices[] = $voice->getName();
+				}
 
-                    /** Prepare classes. */
-                    $class = 'mdp-speaker-lite-voice-type-' . self::get_instance()->get_voice_type( $voice->getName() );
+                /** Get language name */
+                $lang_name = Language::get_lang_by_code( $voice->getLanguageCodes() );
+                if ( false === $lang_name ) { continue; } // Skip missing language
 
-                    if ( $voice->getName() === Settings::get_instance()->options['language'] ) {
-                        $class .= ' selected ';
-                    }
-                ?>
+                /** Prepare classes. */
+                $class = 'mdp-speaker-lite-voice-type-' . self::get_instance()->get_voice_type( $voice->getName() );
+                if ( $voice->getName() === Settings::get_instance()->options['language'] ) {
+                    $class .= ' selected ';
+                }
 
+                $voice_markup = wp_sprintf(
+	                '<span class="mdp-lang-code" title="%1$s">%1$s</span> - <span>%2$s</span> - <span class="mdp-voice-name" title="%3$s">%4$s</span>',
+	                esc_html( $voice->getLanguageCodes()[0] ),
+	                self::get_voice_type( $voice->getName(), false ),
+	                esc_html( $voice->getName() ),
+	                esc_html( substr( $voice->getName(), -1 ) )
+                );
 
-                <tr class="<?php esc_attr_e( $class ); ?>">
-                    <td class="mdp-lang-name">
-						<?php echo esc_html( $lang_name ); // Language. ?>
-                    </td>
-                    <td>
-                        <span class="mdp-lang-code" title="<?php echo esc_html( $voice->getLanguageCodes()[0] ); // Language Code ?>"><?php echo esc_html( $voice->getLanguageCodes()[0] ); // Language Code  ?></span>
-                        -
-                        <span><?php echo self::render_voice_type( $voice->getName() ); //Voice Type ?></span>
-                        -
-                        <span class="mdp-voice-name" title="<?php echo esc_html( $voice->getName() ); // Voice name ?>"><?php echo esc_html( substr( $voice->getName(), -1 ) ); // Voice Variant ?></span>
-                    </td>
-                    <td>
-						<?php
-						/** SSML voice gender values from TextToSpeech\V1\SsmlVoiceGender. */
-						$ssmlVoiceGender = [ 'SSML_VOICE_GENDER_UNSPECIFIED', 'Male', 'Female', 'Neutral' ];
+				$ssmlVoiceGender = [ 'SSML_VOICE_GENDER_UNSPECIFIED', 'Male', 'Female', 'Neutral' ];
+                $gender_markup =  wp_sprintf(
+					'<span title="%1$s"><img src="%2$s" alt="%1$s">%3$s</span>',
+					esc_attr( $ssmlVoiceGender[ $voice->getSsmlGender() ] ),
+					SpeakerLite::$url . 'images/' . strtolower( $ssmlVoiceGender[ $voice->getSsmlGender() ] ) . '.svg',
+					esc_html__( $ssmlVoiceGender[ $voice->getSsmlGender() ], 'speaker' )
+				);
 
-						echo '<span title="' . esc_attr( $ssmlVoiceGender[ $voice->getSsmlGender() ], 'speaker-lite' ) . '"><img src="' . SpeakerLite::$url . 'images/' . strtolower( $ssmlVoiceGender[ $voice->getSsmlGender() ] ) . '.svg" alt="' . esc_attr( $ssmlVoiceGender[ $voice->getSsmlGender() ], 'speaker-lite' ) . '">' . esc_html( $ssmlVoiceGender[ $voice->getSsmlGender() ] ) . '</span>'; ?>
-                    </td>
-                </tr>
-			<?php
+                $lang_code = $voice->getLanguageCodes()[0];
+
+                $lang_type = self::get_voice_type( $voice->getName() );
+				$lang_type_index = $lang_type === 'standard' ? 0 : 1;
+
+                $table[ $lang_code ][ $lang_type_index ][] = array(
+                    'lang_name' => $lang_name,
+                    'voice' => $voice_markup,
+                    'gender' => $gender_markup,
+                    'class' => $class
+                );
+
 			endforeach;
+            ksort( $table ); // Sort by language code
+
+            foreach( $table as $lang ) {
+
+                ksort( $lang );
+
+                foreach ( $lang as $type ) {
+
+                    foreach ( $type as $row ) {
+
+	                    echo wp_sprintf(
+		                    '<tr class="%1$s">
+                                <td class="mdp-lang-name">%2$s</td>
+                                <td>%3$s</td>
+                                <td>%4$s</td>
+                            </tr>',
+		                    esc_attr( $row['class'] ),
+		                    esc_html( $row['lang_name'] ),
+		                    $row[ 'voice' ],
+		                    $row[ 'gender' ]
+	                    );
+
+                    }
+
+                }
+
+            }
 
 			$client->close();
 

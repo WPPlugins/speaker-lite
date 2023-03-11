@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.1.6** – 11 March 2023
+
++ Fixed voices list issue
+
+---
+
 #### **1.1.5** – 9 September 2021
 
 + Fixed Fatal Error on plugin activation

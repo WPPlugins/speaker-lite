@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.5
- * @copyright       Copyright (C) 2018 - 2021 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.1.6
+ * @copyright       Copyright (C) 2018 - 2023 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -155,6 +155,11 @@ final class SpeakerCaster {
 		/** Get language code and name from <voice> tag, or use default. */
 		list( $lang_code, $lang_name ) = XMLHelper::get_instance()->get_lang_params_from_tag( $html );
 
+        /** Allow only standard voices */
+        if ( SettingsFields::get_voice_type( $lang_name ) !== 'standard' ) {
+            $lang_name = $lang_code . '-Standard-A';
+        }
+
 		/** We don’t need <voice> tag anymore. */
 		$html = strip_tags( $html, '<p><break><say-as><sub><emphasis><prosody>');
 
@@ -162,7 +167,7 @@ final class SpeakerCaster {
 		$ssml = "<speak>";
 		$ssml .= $html;
 		$ssml .= "</speak>";
-		
+
 		/**
 		 * Filters $ssml content before Google Synthesis it.
 		 *
@@ -1381,7 +1386,7 @@ final class SpeakerCaster {
 
             /** Prepare parts for generate audio for post based on Speech Template. */
             $parts = $this->template_based_generation( $post_id, $stid );
-            
+
             /** On error. */
             if ( ! $parts ) { return false; }
 

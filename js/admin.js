@@ -3,8 +3,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.5
- * @copyright       Copyright (C) 2018 - 2021 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.1.6
+ * @copyright       Copyright (C) 2018 - 2023 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -137,6 +137,8 @@
         let $langTable = $( '#mdp-speaker-lite-settings-language-tbl' );
         $langTable.removeClass('hidden');
         $langTable.DataTable( {
+
+            order: [[0, 'desc']],
 
             /** Show entries. */
             lengthMenu: [ [-1], ["All"] ],
