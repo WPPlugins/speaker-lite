@@ -1,5 +1,11 @@
 ### Changelog
 
+#### **1.1.7** – 23 March 2023
+
++ Fixed "Fail to push limit" error
+
+---
+
 #### **1.1.6** – 11 March 2023
 
 + Fixed voices list issue

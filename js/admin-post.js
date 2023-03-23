@@ -1,19 +1,19 @@
 /**
- * Create an audio version of your posts, with a selection of more than 120+ voices across more than 30 languages and variants.
- * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
+ * {{plugin_description}}
+ * Exclusively on Envato Market: {{plugin_uri}}
  *
  * @encoding        UTF-8
- * @version         1.1.6
- * @copyright       Copyright (C) 2018 - 2023 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.1.7
+ * @copyright       Merkulove
  * @license         (ISC OR GPL-3.0)
- * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
+ * @contributors    Alexander Khmelnitskiy, Dmytro Merkulov
  * @support         help@merkulov.design
  **/
 
 ( function ( $ ) {
-    
+
     "use strict";
-    
+
     $( document ).ready( function () {
 
 
@@ -81,10 +81,10 @@
         if ( document.body.classList.contains( 'block-editor-page' )  &&
             ! document.body.classList.contains( 'vc_editor' )
         ) { wp.data.subscribe( gutenbergCaster ); }
-        
+
         /** Triggers change in all input fields including text type. */
         $( ':input' ).on( 'change', function() { unsaved = true; } );
-        
+
         /** Click on Create Audio Button. */
         $( document ).on( 'click', '#mdp_speaker_lite_generate', createAudio );
 

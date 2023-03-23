@@ -16,12 +16,12 @@ class Timestamp
         }
         $pool->internalAddGeneratedFile(
             '
-ï¿½
+ï
 google/protobuf/timestamp.protogoogle.protobuf"+
 	Timestamp
 seconds (
-nanos (Bï¿½
-com.google.protobufBTimestampProtoPZ2google.golang.org/protobuf/types/known/timestamppbï¿½ï¿½GPBï¿½Google.Protobuf.WellKnownTypesbproto3'
+nanos (B…
+com.google.protobufBTimestampProtoPZ2google.golang.org/protobuf/types/known/timestamppbø¢GPBªGoogle.Protobuf.WellKnownTypesbproto3'
         , true);
 
         static::$is_initialized = true;

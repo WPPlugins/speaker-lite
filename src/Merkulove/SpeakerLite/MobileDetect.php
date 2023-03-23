@@ -1,13 +1,13 @@
 <?php
 /**
- * Create an audio version of your posts, with a selection of more than 120+ voices across more than 30 languages and variants.
- * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
+ * {{plugin_description}}
+ * Exclusively on Envato Market: {{plugin_uri}}
  *
  * @encoding        UTF-8
- * @version         1.1.6
- * @copyright       Copyright (C) 2018 - 2023 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.1.7
+ * @copyright       Merkulove
  * @license         (ISC OR GPL-3.0)
- * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
+ * @contributors    Alexander Khmelnitskiy, Dmytro Merkulov
  * @support         help@merkulov.design
  **/
 
@@ -636,7 +636,7 @@ class MobileDetect
         'Coast'         => array('Coast/[VER]'),
         'Dolfin'        => 'Dolfin/[VER]',
         // @reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent/Firefox
-        'Firefox'       => array('Firefox/[VER]', 'FxiOS/[VER]'), 
+        'Firefox'       => array('Firefox/[VER]', 'FxiOS/[VER]'),
         'Fennec'        => 'Fennec/[VER]',
         // http://msdn.microsoft.com/en-us/library/ms537503(v=vs.85).aspx
         // https://msdn.microsoft.com/en-us/library/ie/hh869301(v=vs.85).aspx

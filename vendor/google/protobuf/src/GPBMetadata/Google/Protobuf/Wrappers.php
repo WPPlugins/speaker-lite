@@ -16,7 +16,7 @@ class Wrappers
         }
         $pool->internalAddGeneratedFile(
             '
-ï¿½
+Ç
 google/protobuf/wrappers.protogoogle.protobuf"
 DoubleValue
 value ("
@@ -39,8 +39,8 @@ Int32Value
 value (	"
 
 BytesValue
-value (Bï¿½
-com.google.protobufBWrappersProtoPZ1google.golang.org/protobuf/types/known/wrapperspbï¿½ï¿½GPBï¿½Google.Protobuf.WellKnownTypesbproto3'
+value (Bƒ
+com.google.protobufBWrappersProtoPZ1google.golang.org/protobuf/types/known/wrapperspbø¢GPBªGoogle.Protobuf.WellKnownTypesbproto3'
         , true);
 
         static::$is_initialized = true;
