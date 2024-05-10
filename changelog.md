@@ -1,5 +1,12 @@
 ### Changelog
 
+#### **1.1.8** – 12 May 2024
+
++ Improved compatibility with WordPress 6.5
++ The minimum PHP version increased to 7.4
+
+---
+
 #### **1.1.7** – 23 March 2023
 
 + Fixed "Fail to push limit" error

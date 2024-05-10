@@ -1,4 +1,4 @@
-# Copyright (C) 2023 Speaker Lite
+# Copyright (C) 2024 Speaker Lite
 # This file is distributed under the same license as the Speaker Lite package.
 msgid ""
 msgstr ""

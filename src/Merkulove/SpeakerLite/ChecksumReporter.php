@@ -1,13 +1,13 @@
 <?php
 /**
- * {{plugin_description}}
- * Exclusively on Envato Market: {{plugin_uri}}
+ * Create an audio version of your posts, with a selection of more than 120+ voices across more than 30 languages and variants.
+ * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.7
- * @copyright       Merkulove
+ * @version         1.1.8
+ * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
- * @contributors    Alexander Khmelnitskiy, Dmytro Merkulov
+ * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
 
@@ -38,9 +38,9 @@ final class ChecksumReporter {
 
     /**
      * Create file checksums.
-     *
-     * @param string $path
-     * @param string $filename
+     * 
+     * @param string $path     
+     * @param string $filename 
      *
      * @since 1.0.0
      * @return boolean
@@ -71,9 +71,9 @@ final class ChecksumReporter {
 
     /**
      * Verify file checksums.
-     *
-     * @param string $path
-     * @param array  $log
+     * 
+     * @param string $path     
+     * @param array  $log      
      * @param string $filename
      *
      * @since 1.0.0
@@ -103,13 +103,13 @@ final class ChecksumReporter {
 
     /**
      * Read files form a directory.
-     *
-     * @param string  $path
-     * @param string  $prefix
+     * 
+     * @param string  $path      
+     * @param string  $prefix    
      * @param boolean $recursive
      *
      * @since 1.0.0
-     * @return array
+     * @return array            
      **/
     protected function readDirectory( $path, $prefix = '', $recursive = true ) {
 

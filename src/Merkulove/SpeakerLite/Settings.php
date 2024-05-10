@@ -1,13 +1,13 @@
 <?php
 /**
- * {{plugin_description}}
- * Exclusively on Envato Market: {{plugin_uri}}
+ * Create an audio version of your posts, with a selection of more than 120+ voices across more than 30 languages and variants.
+ * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.7
- * @copyright       Merkulove
+ * @version         1.1.8
+ * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         (ISC OR GPL-3.0)
- * @contributors    Alexander Khmelnitskiy, Dmytro Merkulov
+ * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
 
@@ -670,7 +670,7 @@ final class Settings {
 
         /** Tab selected by user. */
         if ( isset ( $_GET['tab'] ) ) {
-            $tab = filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_STRING );
+            $tab = filter_input( INPUT_GET, 'tab' );
         }
 
         /** If the min requirements are not met and selected hidden tab - show the status tab. */
