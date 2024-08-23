@@ -3,9 +3,9 @@
  * * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  * *
  * * @encoding        UTF-8
- * * @version         1.1.8
+ * * @version         1.2.0
  * * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * * @license         (ISC OR GPL-3.0)
+ * * @license         GPLv3 or later
  * * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * * @support         help@merkulov.design
  * **/
@@ -319,13 +319,20 @@ table.form-table td {
   border-radius: 8px;
 }
 
-.mdp-key-error {
+.mdp-key-error,
+.mdp-alert-error {
   background: #fff1f0;
   color: #d85030;
   border: 1px solid rgba(216, 80, 48, 0.3);
   padding: 10px;
   border-radius: 4px;
   text-shadow: 0 1px 0 #fff;
+  margin-bottom: 20px;
+}
+.mdp-key-error hr,
+.mdp-alert-error hr {
+  border-top-color: rgba(216, 80, 48, 0.3);
+  border-bottom: none;
 }
 
 .mdp-lang-name {

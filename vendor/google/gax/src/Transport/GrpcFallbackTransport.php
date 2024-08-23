@@ -54,14 +54,14 @@ class GrpcFallbackTransport implements TransportInterface
     use ServiceAddressTrait;
     use HttpUnaryTransportTrait;
 
-    private $baseUri;
+    private string $baseUri;
 
     /**
      * @param string $baseUri
      * @param callable $httpHandler A handler used to deliver PSR-7 requests.
      */
     public function __construct(
-        $baseUri,
+        string $baseUri,
         callable $httpHandler
     ) {
         $this->baseUri = $baseUri;
@@ -82,14 +82,19 @@ class GrpcFallbackTransport implements TransportInterface
      * @return GrpcFallbackTransport
      * @throws ValidationException
      */
-    public static function build($apiEndpoint, array $config = [])
+    public static function build(string $apiEndpoint, array $config = [])
     {
         $config += [
             'httpHandler'  => null,
+            'clientCertSource' => null,
         ];
         list($baseUri, $port) = self::normalizeServiceAddress($apiEndpoint);
         $httpHandler = $config['httpHandler'] ?: self::buildHttpHandlerAsync();
-        return new GrpcFallbackTransport("$baseUri:$port", $httpHandler);
+        $transport = new GrpcFallbackTransport("$baseUri:$port", $httpHandler);
+        if ($config['clientCertSource']) {
+            $transport->configureMtlsChannel($config['clientCertSource']);
+        }
+        return $transport;
     }
 
     /**
@@ -165,12 +170,16 @@ class GrpcFallbackTransport implements TransportInterface
      */
     private function getCallOptions(array $options)
     {
-        $callOptions = isset($options['transportOptions']['grpcFallbackOptions'])
-            ? $options['transportOptions']['grpcFallbackOptions']
-            : [];
+        $callOptions = $options['transportOptions']['grpcFallbackOptions'] ?? [];
 
         if (isset($options['timeoutMillis'])) {
             $callOptions['timeout'] = $options['timeoutMillis'] / 1000;
+        }
+
+        if ($this->clientCertSource) {
+            list($cert, $key) = self::loadClientCertSource($this->clientCertSource);
+            $callOptions['cert'] = $cert;
+            $callOptions['key'] = $key;
         }
 
         return $callOptions;

@@ -1,5 +1,12 @@
 ### Changelog
 
+#### **1.2.0** – 23 August 2024
+
+* **Google Cloud Text-to-Speech:** Library updated to version 1.8.5 for improved performance and stability.
+* **PHP Compatibility:** Minimum required PHP version raised to 8.1 to ensure better security and functionality.
+* **WordPress Support:** Minimum WordPress version increased to 6.0 to maintain compatibility with the latest platform features.
+* **WordPress 6.6 Compatibility:** Enhanced compatibility with WordPress version 6.6 for a smoother user experience.
+
 #### **1.1.8** – 12 May 2024
 
 + Improved compatibility with WordPress 6.5

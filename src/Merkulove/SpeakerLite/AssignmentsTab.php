@@ -4,9 +4,9 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.8
+ * @version         1.2.0
  * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
+ * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
@@ -292,9 +292,9 @@ final class AssignmentsTab {
                             <option value=""></option>
 		                    <?php
 		                    /** Get all menus */
-		                    $menus = get_terms( 'nav_menu', ['hide_empty' => true] );
+		                    $menus = get_terms( 'nav_menu');
 		                    foreach ( $menus as $menu ) {
-			                    ?><optgroup label="<?php esc_attr_e( $menu->name ); ?>"><?php
+			                    ?><optgroup label="<?php echo esc_attr( $menu->name ); ?>"><?php
 			                    $menuTree = $this->wpse_nav_menu_2_tree( $menu->slug );
 			                    $this->printMenuTree( $menuTree, $menu->slug, 0 );
 			                    ?></optgroup><?php
@@ -325,7 +325,7 @@ final class AssignmentsTab {
 							<?php esc_html_e( 'The date and time assignments use the date/time of your servers, not that of the visitors system.', 'speaker-lite' ); ?>
                             <br>
 							<?php esc_html_e( 'Current date/time:', 'speaker-lite' ); ?>
-                            <strong><?php echo date( "d.m.Y H:i" ); ?></strong>
+                            <strong><?php echo gmdate( "d.m.Y H:i" ); ?></strong>
                         </p>
                     </div>
 
@@ -349,7 +349,7 @@ final class AssignmentsTab {
 							$roles = get_editable_roles();
 							foreach ( $roles as $k => $role ) {
 								?>
-                                <option value="<?php esc_attr_e( $k ); ?>"><?php esc_html_e( $role['name'] ); ?></option><?php
+                                <option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $role['name'] ); ?></option><?php
 							} ?>
                         </select>
                     </div>

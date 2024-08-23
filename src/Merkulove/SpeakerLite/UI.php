@@ -4,9 +4,9 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.8
+ * @version         1.2.0
  * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
+ * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
@@ -77,10 +77,10 @@ final class UI {
 				<?php echo ( $name ) ? 'name="' . esc_attr( $name ) . '"' : ''; ?>
 				<?php echo ( $multiple ) ? 'multiple="' . esc_attr( $multiple ) . '"' : ''; ?>
 				<?php echo ( $placeholder ) ? 'data-placeholder="' . esc_attr( $placeholder ) . '"' : ''; ?>
-                    class="<?php esc_attr_e( $class ); ?>">
+                    class="<?php echo esc_attr( $class ); ?>">
 				<?php foreach ( $options as $key => $value ) : ?>
 					<?php $isSelected = ( in_array( $key, $selected ) ) ? 'selected=""' : ''; ?>
-                    <option value="<?php echo wp_kses_post( $key ); ?>" <?php esc_attr_e( $isSelected ); ?>><?php esc_attr_e( $value ); ?></option>
+                    <option value="<?php echo wp_kses_post( $key ); ?>" <?php echo esc_attr( $isSelected ); ?>><?php echo esc_attr( $value ); ?></option>
 				<?php endforeach; ?>
             </select>
         </div>
@@ -91,7 +91,7 @@ final class UI {
 		<?php endif;
 
 		if ( $badge ) : ?>
-            <a class="mdp-speaker-full-badge" href="https://1.envato.market/speaker" target="_blank"><?php esc_html_e( $badge ); ?></a>
+            <a class="mdp-speaker-full-badge" href="https://1.envato.market/speaker" target="_blank"><?php echo esc_html( $badge ); ?></a>
 		<?php endif;
 	}
 
@@ -131,21 +131,21 @@ final class UI {
 		}
 		?>
 
-        <div class="<?php esc_attr_e( $class ); ?>">
+        <div class="<?php echo esc_attr( $class ); ?>">
             <input type="hidden"
 				<?php echo ( $id ) ? 'id="' . esc_attr( $id ) . '"' : ''; ?>
 				<?php echo ( $name ) ? 'name="' . esc_attr( $name ) . '"' : ''; ?>
-                   value="<?php esc_attr_e( $selected ); ?>"
+                   value="<?php echo esc_attr( $selected ); ?>"
             >
 
             <div class="mdc-select__anchor mdc-select-width">
                 <i class="mdc-select__dropdown-icon"></i>
-                <div id="<?php esc_attr_e( $id ) ?>-text" class="mdc-select__selected-text" aria-labelledby="outlined-select-label"><?php esc_html_e( $options[$selected] ); ?></div>
+                <div id="<?php echo esc_attr( $id ) ?>-text" class="mdc-select__selected-text" aria-labelledby="outlined-select-label"><?php echo esc_html( $options[$selected] ); ?></div>
                 <div class="mdc-notched-outline">
                     <div class="mdc-notched-outline__leading"></div>
                     <div class="mdc-notched-outline__notch">
 						<?php if ( $label ) : ?>
-                            <span id="<?php esc_attr_e( $id ) ?>-label" class="mdc-floating-label"><?php echo esc_html( $label ); ?></span>
+                            <span id="<?php echo esc_attr( $id ) ?>-label" class="mdc-floating-label"><?php echo esc_html( $label ); ?></span>
 						<?php endif; ?>
                     </div>
                     <div class="mdc-notched-outline__trailing"></div>
@@ -156,7 +156,7 @@ final class UI {
                 <ul class="mdc-list">
 					<?php foreach ( $options as $key => $value ) : ?>
 						<?php $selected_class = ( $key === $selected ) ? 'mdc-list-item--selected' : ''; ?>
-                        <li class="mdc-list-item <?php esc_attr_e( $selected_class ); ?>" data-value="<?php esc_attr_e( $key ) ?>" role="option"><?php esc_attr_e( $value ) ?></li>
+                        <li class="mdc-list-item <?php echo esc_attr( $selected_class ); ?>" data-value="<?php echo esc_attr( $key ) ?>" role="option"><?php echo esc_attr( $value ) ?></li>
 					<?php endforeach; ?>
                 </ul>
             </div>
@@ -216,17 +216,17 @@ final class UI {
             <?php echo ( $class ) ? 'class="' . esc_attr( $class ) . '"' : ''; ?>
 	        <?php echo ( $step ) ? 'data-step="' . esc_attr( $step ) . '"' : ''; ?>
             role="slider"
-            aria-valuemin="<?php esc_attr_e( $value_min ); ?>"
-            aria-valuemax="<?php esc_attr_e( $value_max ); ?>"
-            aria-valuenow="<?php esc_attr_e( $value ); ?>"
-            aria-label="<?php esc_attr_e( $label ); ?>">
+            aria-valuemin="<?php echo esc_attr( $value_min ); ?>"
+            aria-valuemax="<?php echo esc_attr( $value_max ); ?>"
+            aria-valuenow="<?php echo esc_attr( $value ); ?>"
+            aria-label="<?php echo esc_attr( $label ); ?>">
 
             <!--suppress HtmlFormInputWithoutLabel -->
             <input
 	            <?php echo ( $id . '-input' ) ? 'id="' . esc_attr( $id . '-input' ) . '"' : ''; ?>
 	            <?php echo ( $name ) ? 'name="' . esc_attr( $name ) . '"' : ''; ?>
 	            <?php echo ( $type ) ? 'type="' . esc_attr( $type ) . '"' : 'type="hidden"'; ?>
-                value="<?php esc_attr_e( $value ); ?>">
+                value="<?php echo esc_attr( $value ); ?>">
             <div class="mdc-slider__track-container">
                 <div class="mdc-slider__track"></div>
             </div>
@@ -301,7 +301,7 @@ final class UI {
             <label <?php echo isset( $attributes['id'] ) ? 'for="'. esc_attr( $attributes['id'] ) .'"' : '' ?>class="mdc-switch-label"><?php echo esc_html( $label ) ?></label>
 
             <?php if ( $badge ) : ?>
-                <a class="mdp-speaker-full-badge" href="https://1.envato.market/speaker" target="_blank"><?php esc_html_e( $badge ); ?></a>
+                <a class="mdp-speaker-full-badge" href="https://1.envato.market/speaker" target="_blank"><?php echo esc_html( $badge ); ?></a>
             <?php endif; ?>
 
             <?php if ( $helper_text ) : ?>
@@ -351,7 +351,7 @@ final class UI {
                 <?php echo ( $required ) ? 'required="' . esc_attr( $required ) . '"' : ' '; ?>
                 <?php echo ( $disabled ) ? 'disabled="' . esc_attr( $disabled ) . '"' : ' '; ?>
 	            <?php echo ( $value !== '' ) ? 'value="' . esc_attr( $value ) . '"' : 'value="" '; ?>
-                class="mdc-text-field__input" type="<?php esc_attr_e( $type ); ?>">
+                class="mdc-text-field__input" type="<?php echo esc_attr( $type ); ?>">
 
             <div class="mdc-notched-outline">
                 <div class="mdc-notched-outline__leading"></div>
@@ -374,7 +374,7 @@ final class UI {
 		<?php endif;
 
 		if ( $badge ) : ?>
-            <a class="mdp-speaker-full-badge" href="https://1.envato.market/speaker"><?php esc_html_e( $badge ); ?></a>
+            <a class="mdp-speaker-full-badge" href="https://1.envato.market/speaker"><?php echo esc_html( $badge ); ?></a>
 		<?php endif;
 	}
 
@@ -460,11 +460,11 @@ final class UI {
                 <?php echo ( $name ) ? 'name="' . esc_attr( $name ) . '"' : ''; ?>
                 <?php echo ( $class ) ? 'class="' . esc_attr( $class ) . '"' : ''; ?>
                 <?php echo ( $readonly ) ? 'readonly="' . esc_attr( $readonly ) . '"' : ''; ?>
-                value="<?php esc_attr_e( $value ); ?>"
+                value="<?php echo esc_attr( $value ); ?>"
                 type="text">
             <div class="mdc-notched-outline">
                 <div class="mdc-notched-outline__leading"
-                     style="background-color: <?php esc_attr_e( $value ); ?>"></div>
+                     style="background-color: <?php echo esc_attr( $value ); ?>"></div>
 
 				<?php if ( $label ) : ?>
                     <div class="mdc-notched-outline__notch">
@@ -513,22 +513,21 @@ final class UI {
 
 		$classes[] = $class_name;
 
-
 		?>
-        <div class="<?php esc_attr_e( implode (' ', $classes ) ); ?>" data-timeout="<?php esc_attr_e( $timeout ); ?>">
+        <div class="<?php echo esc_attr( implode (' ', $classes ) ); ?>" data-timeout="<?php echo esc_attr( $timeout ); ?>">
             <div class="mdc-snackbar__surface">
                 <div class="mdc-snackbar__label" role="status" aria-live="polite">
                     <?php echo wp_kses_post( $message ); ?>
                 </div>
                 <div class="mdc-snackbar__actions">
                     <?php foreach ( $buttons as $btn ) : ?>
-                        <button class="mdc-button mdc-snackbar__action" type="button" onclick="window.open( '<?php esc_attr_e( $btn[ 'link' ] ); ?>', '_blank' )" title="<?php esc_attr_e( $btn[ 'caption' ] ); ?>">
-                            <?php esc_html_e( $btn[ 'caption' ] ); ?>
+                        <button class="mdc-button mdc-snackbar__action" type="button" onclick="window.open( '<?php echo esc_attr( $btn[ 'link' ] ); ?>', '_blank' )" title="<?php echo esc_attr( $btn[ 'caption' ] ); ?>">
+                            <?php echo esc_html( $btn[ 'caption' ] ); ?>
                         </button>
                     <?php endforeach; ?>
 
                     <?php if ( $closeable ) : ?>
-                        <button class="mdc-icon-button mdc-snackbar__dismiss material-icons" title="<?php esc_html_e( 'Dismiss' ); ?>" type="button">close</button>
+                        <button class="mdc-icon-button mdc-snackbar__dismiss material-icons" title="<?php esc_attr_e( 'Dismiss', 'speaker-lite' ); ?>" type="button">close</button>
                     <?php endif; ?>
                 </div>
             </div>
@@ -565,10 +564,10 @@ final class UI {
 			<?php echo ( $label ) ? 'value="' . esc_attr( $label ) . '"' : ''; ?>
         >
 			<?php if ( $icon ) : ?>
-                <i class="material-icons mdc-button__icon" aria-hidden="true"><?php esc_html_e( $icon ); ?></i>
+                <i class="material-icons mdc-button__icon" aria-hidden="true"><?php echo esc_attr( $icon ); ?></i>
 			<?php endif; ?>
 
-			<?php esc_html_e( $label ); ?>
+			<?php echo esc_html( $label ); ?>
         </button>
 
 		<?php if ( $helper_text ) : ?>

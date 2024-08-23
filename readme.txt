@@ -1,11 +1,11 @@
-=== Plugin Name ===
+=== Speaker Lite ===
 Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
-Tags: speaker, ssml, voice, text to speech, google voice, text to audio, speech, listen, read, text-to-speech, post audio, player
-Requires at least: 4.4
+Tags: speaker, ssml, voice, text to speech, google speech
+Requires at least: 6.0
 Tested up to: 6.6
-Requires PHP: 7.4
-Stable tag: 1.1.8
+Requires PHP: 8.1
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,7 +24,7 @@ For tutorials visit our [Online Documentation](https://docs.merkulov.design/spea
 
 = Key Features of Speaker Lite =
 
-* Powered by Google Cloud Platform​
+* Powered by Google Cloud Platform
 * 40+ Languages Includes
 * Supported Basic SSML
 * Customizable speech speed and pitch
@@ -43,7 +43,7 @@ For tutorials visit our [Online Documentation](https://docs.merkulov.design/spea
 * Native Valid JavaScript, without jQuery
 * Lightweight and Fast
 * Beautiful modern User Interface
-* Tested and Compatible up to WordPress 5++
+* Tested and Compatible up to WordPress 6+
 
 = Flexible Design Settings =
 
@@ -58,6 +58,11 @@ We continuously monitor the latest innovations and trends in the development uni
 Speaker Lite is fully cross-browser. It does not matter which browser users view your site. Chrome, Firefox, Opera, Safari, Edge, or even the outdated versions of Internet Explorer – in all browsers, visitors will get an incredible experience. Moreover, this is especially important if your site has many long pages, such as a Blog, Portfolio, Corporate Website, eCommerce Project, Creative Agency, Real Estate Listing, Personal CV, a Restaurant or Retail Company.
 Speaker Lite Text-to-Speech Plugin tested and compatible with All Major WP Plugins: Yoast SEO, Contact Form 7, W3 Total Cache, NextGen Gallery, Slider Revolution, WooCommerce, etc. It also works perfectly and improves the user experience with popular Website Page Builders, like Elementor, Visual Composer, Gutenberg, Beaver Builder, Divi, Themify Builder, WP Bakery Page Builder, Layers WP, and many others. The plugin works perfectly with all significant WordPress frameworks: Genesis, Divi, Themify, Warp 7, Ultimatum, Beans, Unyson, Gantry, and others.
 
+= Compatible with PHP 7 =
+
+This plugin used the latest Google libraries which are compatible with PHP 8.1. For optimal performance and compatibility, ensure you're using PHP 8.1 or later. If you're running an older version, consider upgrading.
+Need a PHP 7 alternative? Look for the Speaker PHP7 child-plugin within the Speaker PRO package.
+
 = Feel the Power of Speaker PRO  =
 
 Speaker Light includes only the basic functions. Go [Speaker PRO](https://1.envato.market/speaker) to get more awesome features. Buy a license and gain access to all hidden features.
@@ -65,7 +70,7 @@ Speaker Light includes only the basic functions. Go [Speaker PRO](https://1.enva
 * No prohibitions or restrictions
 * More High-end Voices
 * Full power of SSML
-* Automatically Speech Synthesizing​
+* Automatically Speech Synthesizing
 * Full support of Custom Post Types
 * Visual Speech Template Editor
 * Batch Pages Processing
@@ -77,13 +82,13 @@ Go [PRO](https://1.envato.market/speaker-buy).
 
 = Minimum Requirements =
 
-* WordPress 4.4 or greater
-* PHP version 7.4 or greater
+* WordPress 6.0 or greater
+* PHP version 8.1 or greater
 * MySQL version 5.0 or greater
 
 = Recommended Hosting Requirements =
 
-* PHP version 8.0 or greater
+* PHP version 8.1 or greater
 * MySQL version 8.0 or greater OR MariaDB version 10.4 or greater
 * WordPress Memory limit of 64 MB or greater (128 MB or higher is preferred)
 
@@ -121,6 +126,12 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.2.0 =
+* **Google Cloud Text-to-Speech:** Library updated to version 1.8.5 for improved performance and stability.
+* **PHP Compatibility:** Minimum required PHP version raised to 8.1 to ensure better security and functionality.
+* **WordPress Support:** Minimum WordPress version increased to 6.0 to maintain compatibility with the latest platform features.
+* **WordPress 6.6 Compatibility:** Enhanced compatibility with WordPress version 6.6 for a smoother user experience.
 
 = 1.1.8 =
 * Improved compatibility with WordPress 6.5

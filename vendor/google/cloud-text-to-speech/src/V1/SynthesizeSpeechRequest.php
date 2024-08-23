@@ -35,6 +35,23 @@ class SynthesizeSpeechRequest extends \Google\Protobuf\Internal\Message
     private $audio_config = null;
 
     /**
+     * @param \Google\Cloud\TextToSpeech\V1\SynthesisInput       $input       Required. The Synthesizer requires either plain text or SSML as input.
+     * @param \Google\Cloud\TextToSpeech\V1\VoiceSelectionParams $voice       Required. The desired voice of the synthesized audio.
+     * @param \Google\Cloud\TextToSpeech\V1\AudioConfig          $audioConfig Required. The configuration of the synthesized audio.
+     *
+     * @return \Google\Cloud\TextToSpeech\V1\SynthesizeSpeechRequest
+     *
+     * @experimental
+     */
+    public static function build(\Google\Cloud\TextToSpeech\V1\SynthesisInput $input, \Google\Cloud\TextToSpeech\V1\VoiceSelectionParams $voice, \Google\Cloud\TextToSpeech\V1\AudioConfig $audioConfig): self
+    {
+        return (new self())
+            ->setInput($input)
+            ->setVoice($voice)
+            ->setAudioConfig($audioConfig);
+    }
+
+    /**
      * Constructor.
      *
      * @param array $data {
@@ -61,7 +78,7 @@ class SynthesizeSpeechRequest extends \Google\Protobuf\Internal\Message
      */
     public function getInput()
     {
-        return isset($this->input) ? $this->input : null;
+        return $this->input;
     }
 
     public function hasInput()
@@ -97,7 +114,7 @@ class SynthesizeSpeechRequest extends \Google\Protobuf\Internal\Message
      */
     public function getVoice()
     {
-        return isset($this->voice) ? $this->voice : null;
+        return $this->voice;
     }
 
     public function hasVoice()
@@ -133,7 +150,7 @@ class SynthesizeSpeechRequest extends \Google\Protobuf\Internal\Message
      */
     public function getAudioConfig()
     {
-        return isset($this->audio_config) ? $this->audio_config : null;
+        return $this->audio_config;
     }
 
     public function hasAudioConfig()

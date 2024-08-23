@@ -6,6 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2024-08-23 11:35+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -129,7 +130,7 @@ msgstr ""
 msgid "For instance:"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/CheckCompatibility.php:224, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:274, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:277, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:544, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/speaker.elementor.php:51, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WPBakery/elements/Speaker/speaker.wpbakery.php:72
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/CheckCompatibility.php:224, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:274, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:277, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:433, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/speaker.elementor.php:51, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WPBakery/elements/Speaker/speaker.wpbakery.php:72
 msgid "Speaker Lite"
 msgstr ""
 
@@ -173,7 +174,7 @@ msgstr ""
 msgid "If you think the error is caused by an invalid key file then "
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/ErrorHandler.php:113, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:631
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/ErrorHandler.php:113, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:581
 msgid "Reset API Key"
 msgstr ""
 
@@ -209,7 +210,7 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/MetaBox.php:213, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:246
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/MetaBox.php:213, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:118
 msgid "Speech Template"
 msgstr ""
 
@@ -217,11 +218,11 @@ msgstr ""
 msgid "Selection of Speech Templates is available in the "
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/MetaBox.php:216, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:908
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/MetaBox.php:216, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:89
 msgid "Speaker PRO"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/MetaBox.php:241, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:515, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/speaker.elementor.php:104
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/MetaBox.php:241, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/speaker.elementor.php:104
 msgid "Content"
 msgstr ""
 
@@ -381,7 +382,7 @@ msgstr ""
 msgid "Plugin settings"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:169, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:751
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:169, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:218
 msgid "Voice"
 msgstr ""
 
@@ -401,7 +402,7 @@ msgstr ""
 msgid "Post Types"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:221, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:613
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:221, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:502
 msgid "Custom CSS"
 msgstr ""
 
@@ -445,495 +446,135 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:377
-msgid "Voice example:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:380
-msgid "Select Language:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:383
-msgid "Audio Profile:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:386
-msgid "Speaking Speed:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:389
-msgid "Pitch:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:392
-msgid "Volume Gain:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:396
-msgid "Before Audio:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:399
-msgid "After Audio:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:402
-msgid "Read the Title:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:405
-msgid "Automatic synthesis:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:411
-msgid "API Key File:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:430
-msgid "Player Position:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:433
-msgid "Player Style:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:436
-msgid "Background Color:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:439
-msgid "Download Link:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:458
-msgid "Post Types:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:461
-msgid "Speech Templates:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:543
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:432
 msgid "Speaker Settings"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:640
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:529
 msgid "Developer Board"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:634
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:523
 msgid "Uninstall Settings"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:628
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:517
 msgid "System Requirements"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:605
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:494
 msgid "Assignments Settings"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:598
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:487
 msgid "Post Types Settings"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:591
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:480
 msgid "Design Settings"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:584
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Settings.php:473
 msgid "Voice Settings"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:52
-msgid "Do not show"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:53
-msgid "Backend Only"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:54
-msgid "Frontend Only"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:55
-msgid "Backend and Frontend"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:62
-msgid "Download link"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:63
-msgid "Position of the Download audio link"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:85
-msgid "Before Audio"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:86
-msgid "Add text before audio(intro)."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:92, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:117, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:143, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:168, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:286, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:951
-msgid "Upgrade to PRO"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:110
-msgid "Read the Title"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:111
-msgid "Include title in audio version."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:136
-msgid "Synthesize audio on save"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:137
-msgid "This significantly increases your expenses in Google Cloud."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:161
-msgid "After Audio"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:162
-msgid "Add a text after audio(outro)."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:183
-msgid "Before Content"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:184
-msgid "After Content"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:185
-msgid "Top Fixed"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:186
-msgid "Bottom Fixed"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:187
-msgid "Before Title"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:188
-msgid "After Title"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:189
-msgid "Shortcode [speaker]"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:196
-msgid "Position"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:197
-msgid "Select the Player position or use shortcode."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:219
-msgid "Default Speech Templates"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:222
-msgid "Post Type"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:223
-msgid "Default Speech Template"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:262
-msgid "Speech Templates for Custom Post Types are not available in the Speaker Lite. Go "
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:262
-msgid "PRO"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:262
-msgid " to unlock additional functionality."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:281
-msgid "Select post types for which the plugin will work."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:353
-msgid "Round player"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:354
-msgid "Rounded player"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:355
-msgid "Squared player"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:356
-msgid "WordPress default player"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:357
-msgid "Browser default player"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:364
-msgid "Player Style"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:365
-msgid "Select one of the Player styles"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:382
-msgid "Background Color"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:383
-msgid "Select the Player background-color"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:407
-msgid "Pitch"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:408
-msgid "Current pitch:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:433
-msgid "Volume Gain"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:434
-msgid "Current volume gain:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:436
-msgid " dB"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:461
-msgid "Speaking Rate/Speed"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:462
-msgid "Speaking rate:"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:483
-msgid "Smart watches and other wearables"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:484
-msgid "Smartphones"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:485
-msgid "Earbuds or headphones"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:486
-msgid "Small home speakers"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:487
-msgid "Smart home speakers"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:488
-msgid "Home entertainment systems"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:489
-msgid "Car speakers"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:490
-msgid "Interactive Voice Response"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:497
-msgid "Audio Profile"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:498
-msgid "Optimize the synthetic speech for playback on different types of hardware."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:615
-msgid "API Key"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:625
-msgid "Drop Key file here or click to upload."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:622
-msgid "API Key file exist"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:623
-msgid "Drop Key file here or click to upload"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:635
-msgid "Drag and drop or click on the form to add API key."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:630
-msgid "Drag and drop or click on the form to replace API key. |"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:658
-msgid "Your browser does not support the audio element."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:696
-msgid ""
-"Failed to get the list of languages. \n"
-"                The request failed. It looks like a problem with your API Key File. \n"
-"                Make sure that you are using the correct key file, and that the quotas have not been exceeded. \n"
-"                If you set security restrictions on a key, make sure that the current domain is added to the exceptions."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:709
-msgid "Select Language"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:726, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:750, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WordPressReporter.php:82
-msgid "Language"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:737
-msgid "The list includes both standard and"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:739
-msgid "WaveNet voices"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:740
-msgid "WaveNet voices are higher quality voices with different"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:742
-msgid "pricing"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:743
-msgid "in the list, they have the voice type \"WaveNet\"."
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:752
-msgid "Gender"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:870
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:51
 msgid "Add custom CSS here."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:905
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:86
 msgid "Unlock additional functionality!"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:907
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:88
 msgid "Speaker Lite includes only the basic functions. Go "
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:909
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:90
 msgid " to get more awesome features. Buy a license and gain access to all hidden features."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:954
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:132, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:69, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:453, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:478, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:503, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:529
+msgid "Upgrade to PRO"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:135
 msgid "Compare Speaker"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:976
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:157
 msgid "FAQ'S"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:980
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:161
 msgid "Why should I go to Pro version?"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:983
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:164
 msgid "The Speaker Pro provides "
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:984
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:165
 msgid " advanced features"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:985
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:166
 msgid "including custom post types support and speech templates, which makes the plugin compatible with most themes and plugins. You can create audio for posts with any number of characters and explore other useful functions to work with your project. "
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:991
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:172
 msgid "Can I use one license for multiple sites?"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:995
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:176
 msgid "According to the Envato rules, all products with a"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:996
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:177
 msgid "regular license"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:997
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:178
 msgid "can be used only for one end product except the situation when several sites are used for one project. Otherwise, a separate license is needed for each site."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1003
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:184
 msgid "Are there any restrictions in the Pro version?"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1007
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:188
 msgid "For our part, we provide all the available functions for the Speaker Pro but please note the plugin based on Google Cloud API, which provides a free quota of 4 million characters every month. If your website consumes more, then each next million characters will cost $4. Here is"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1008
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:189
 msgid "Google Pricing"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1009
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:190
 msgid ". In the Google settings, there are quotas for dropping money from the card, and you can set them to $0. And when the free characters quota ends, the plugin will stop working until next month."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1029
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:210
 msgid "Subscribe to news"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1030
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:211
 msgid "Sign up for the newsletter to be the first to know about news and discounts on Speaker and other WordPress plugins."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1036
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:217
 msgid "Your Name"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1047
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:228
 msgid "Your E-Mail"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1058
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:239
 msgid "Subscribe"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:1086
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SettingsFields.php:267
 msgid "Settings saved!"
 msgstr ""
 
@@ -941,64 +582,464 @@ msgstr ""
 msgid "Speaker Template"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:233
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:237
 msgid "Speaker Lite have 5000 characters limit on the size of processed content. This post has exceeded limits. Use the full version of the Speaker plugin to generate audio for large texts."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:648, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:650
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:673, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:676
 msgid "Download: "
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:869, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:870
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:923, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:925
 msgid "Download audio"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:872
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:928
 msgid "Date of creation"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:969
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1027
 msgid "Error: There are no Speech Template ID received."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1033
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1091
 msgid "Failed to install Speech Template as Default."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1043
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1101
 msgid "Speech Template is installed as Default successfully."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1146
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1206
 msgid "Speech Template not found."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1191
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1251
 msgid "Failed to remove Speech Template"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1183
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1243
 msgid "Speech Template removed successfully."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1206
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1266
 msgid "Failed to update Speech Template."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1216
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1276
 msgid "Speech Template updated successfully."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1356
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1407
+msgid "PHP 8.1 or higher is required."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1430
 msgid "An error occurred while generating the audio."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1349
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/SpeakerCaster.php:1423
 msgid "Audio Generated Successfully"
 msgstr ""
 
 #: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/StatusTab.php:172
 msgid "Some data will be sent to our server to ensure that a plugin is best compatible with your web-server environment. We will never collect any confidential data. All data is stored anonymously."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:38
+msgid "Player Position:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:46
+msgid "Player Style:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:54
+msgid "Background Color:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:62
+msgid "Download Link:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:79
+msgid "Before Content"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:80
+msgid "After Content"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:81
+msgid "Top Fixed"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:82
+msgid "Bottom Fixed"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:83
+msgid "Before Title"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:84
+msgid "After Title"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:85
+msgid "Shortcode [speaker]"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:92
+msgid "Position"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:93
+msgid "Select the Player position or use shortcode."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:108
+msgid "Round player"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:109
+msgid "Rounded player"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:110
+msgid "Squared player"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:111
+msgid "WordPress default player"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:112
+msgid "Browser default player"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:119
+msgid "Player Style"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:120
+msgid "Select one of the Player styles"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:137
+msgid "Background Color"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:138
+msgid "Select the Player background-color"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:157
+msgid "Do not show"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:158
+msgid "Backend Only"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:159
+msgid "Frontend Only"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:160
+msgid "Backend and Frontend"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:167
+msgid "Download link"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabDesign.php:168
+msgid "Position of the Download audio link"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:34
+msgid "Post Types:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:42
+msgid "Speech Templates:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:64
+msgid "Select post types for which the plugin will work."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:91
+msgid "Default Speech Templates"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:94
+msgid "Post Type"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:95
+msgid "Default Speech Template"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:134
+msgid "Speech Templates for Custom Post Types are not available in the Speaker Lite. Go "
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:134
+msgid "PRO"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabPostTypes.php:134
+msgid " to unlock additional functionality."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:49
+msgid "Voice example:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:57
+msgid "Select Language:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:65
+msgid "Audio Profile:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:73
+msgid "Speaking Speed:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:81
+msgid "Pitch:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:89
+msgid "Volume Gain:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:97
+msgid "Before Audio:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:105
+msgid "After Audio:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:112
+msgid "Read the Title:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:120
+msgid "Automatic synthesis:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:131
+msgid "API Key File:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:153
+msgid "Your browser does not support the audio element."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:176
+msgid "Select Language"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:193, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:217, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WordPressReporter.php:82
+msgid "Language"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:204
+msgid "The list includes both standard and"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:206
+msgid "WaveNet voices"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:207
+msgid "WaveNet voices are higher quality voices with different"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:209
+msgid "pricing"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:210
+msgid "in the list, they have the voice type \"WaveNet\"."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:219
+msgid "Gender"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:332
+msgid "Smart watches and other wearables"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:333
+msgid "Smartphones"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:334
+msgid "Earbuds or headphones"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:335
+msgid "Small home speakers"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:336
+msgid "Smart home speakers"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:337
+msgid "Home entertainment systems"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:338
+msgid "Car speakers"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:339
+msgid "Interactive Voice Response"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:346
+msgid "Audio Profile"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:347
+msgid "Optimize the synthetic speech for playback on different types of hardware."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:367
+msgid "Speaking Rate/Speed"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:368
+msgid "Speaking rate:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:393
+msgid "Pitch"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:394
+msgid "Current pitch:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:419
+msgid "Volume Gain"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:420
+msgid "Current volume gain:"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:422
+msgid " dB"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:446
+msgid "Before Audio"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:447
+msgid "Add text before audio(intro)."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:471
+msgid "After Audio"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:472
+msgid "Add a text after audio(outro)."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:496
+msgid "Read the Title"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:497
+msgid "Include title in audio version."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:522
+msgid "Synthesize audio on save"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:523
+msgid "This significantly increases your expenses in Google Cloud."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:565
+msgid "API Key"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:575
+msgid "Drop Key file here or click to upload."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:572
+msgid "API Key file exist"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:573
+msgid "Drop Key file here or click to upload"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:585
+msgid "Drag and drop or click on the form to add API key."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:580
+msgid "Drag and drop or click on the form to replace API key. |"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:646
+msgid ""
+"Failed to get the list of languages. \n"
+"            The request failed. It looks like a problem with your API Key File. \n"
+"            Make sure that you are using the correct key file, and that the quotas have not been exceeded. \n"
+"            If you set security restrictions on a key, make sure that the current domain is added to the exceptions."
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:670
+msgid "Need a PHP 7 alternative?"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:672
+msgid "Look for the Speaker PHP7 child-plugin within the"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:674
+msgid "package"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:713
+msgid "WaveNet voice"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:723
+msgid "Neural2 voice"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:733
+msgid "News voice"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:743
+msgid "Studio voice"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/TabVoice.php:751
+msgid "Standard voice"
+msgstr ""
+
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/UI.php:530
+msgid "Dismiss"
 msgstr ""
 
 #: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/UninstallTab.php:67
@@ -1073,11 +1114,11 @@ msgstr ""
 msgid "We recommend setting memory to at least 64M. For more information, ask your hosting provider."
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WordPressReporter.php:192, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:234, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:246, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:423, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:438, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:607, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:675
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WordPressReporter.php:192
 msgid "Yes"
 msgstr ""
 
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WordPressReporter.php:192, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:235, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:247, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:424, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:439, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:608, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:676
+#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WordPressReporter.php:192
 msgid "No"
 msgstr ""
 
@@ -1091,290 +1132,6 @@ msgstr ""
 
 #: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/WordPressReporter.php:371
 msgid "Inactive"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:86, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:370
-msgid "Ticker"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:225
-msgid "General"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:232
-msgid "Show label"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:244
-msgid "Hide label on mobile"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:259, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:536, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:538
-msgid "Title"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:261, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:489
-msgid "Type label title here"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:262
-msgid "News"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:275
-msgid "Label icon"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:290
-msgid "Icon position"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:294
-msgid "Before"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:295
-msgid "After"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:296
-msgid "Above left"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:297
-msgid "Above center"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:298
-msgid "Above right"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:299
-msgid "Under left"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:300
-msgid "Under center"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:301
-msgid "Under right"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:312
-msgid "Label alignment"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:316, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:339, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:383, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:651, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:690
-msgid "Left"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:320, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:347, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:384, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:655, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:691
-msgid "Right"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:335
-msgid "Label text alignment"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:343
-msgid "Center"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:366
-msgid "Ticker type"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:371, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:595
-msgid "Slider"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:379
-msgid "Ticker direction"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:395
-msgid "Ticker speed"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:421
-msgid "Pause ticker on hover"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:436, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1318
-msgid "Separator"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:451
-msgid "Separator type"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:455
-msgid "Date"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:456
-msgid "Icon"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:457
-msgid "Text"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:469
-msgid "Separator icon"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:486
-msgid "Separator text"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:524
-msgid "Content type"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:546
-msgid "Link"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:548
-msgid "https://your-link.com"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:561
-msgid "Custom items"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:566
-msgid "Title #1"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:569
-msgid "Title #2"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:605, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1239
-msgid "Arrows"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:617
-msgid "Next arrow"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:632
-msgid "Previous arrow"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:647
-msgid "Arrows alignment"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:673
-msgid "Infinite loop"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:686
-msgid "Direction"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:702
-msgid "Items to show"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:725
-msgid "Items to scroll"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:749
-msgid "Transition speed"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:769
-msgid "Switching animation"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:773
-msgid "None"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:774
-msgid "Fade"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:775
-msgid "Slide"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:797
-msgid "Margin"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:810
-msgid "Padding"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:854
-msgid "Typography"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:863
-msgid "NORMAL"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:870, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:961
-msgid "Color"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:907, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:996
-msgid "Background type"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:926, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1040
-msgid "Border Type"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:934, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1048
-msgid "Border radius"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:947, wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1061
-msgid "Box Shadow"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:955
-msgid "HOVER"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1007
-msgid "Hover transition duration"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1082
-msgid "Ticker item"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1091
-msgid "Space between items"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1137
-msgid "Label"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1149
-msgid "Width"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1172
-msgid "Icon size"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1253
-msgid "Arrows size"
-msgstr ""
-
-#: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/crawler.elementor.php:1276
-msgid "Space between arrows"
 msgstr ""
 
 #: wp-content/plugins/speaker-lite/src/Merkulove/SpeakerLite/Elementor/widgets/Speaker/speaker.elementor.php:107

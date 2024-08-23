@@ -4,9 +4,9 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.8
+ * @version         1.2.0
  * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
+ * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
@@ -88,8 +88,8 @@ final class Shortcodes {
 		], $atts );
 
 		/** Extra protection from the fools */
-		$atts['time'] = trim( strip_tags( $atts['time'] ) );
-		$atts['strength'] = trim( strip_tags( $atts['strength'] ) );
+		$atts['time'] = trim( wp_strip_all_tags( $atts['time'] ) );
+		$atts['strength'] = trim( wp_strip_all_tags( $atts['strength'] ) );
 
 		/** Show shortcodes only for our parser. Hide on frontend. */
 		if ( isset( $_GET['speaker-lite-ssml'] ) && $_GET['speaker-lite-ssml'] ) {

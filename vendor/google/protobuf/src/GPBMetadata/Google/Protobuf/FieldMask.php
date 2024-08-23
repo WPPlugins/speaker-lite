@@ -16,11 +16,11 @@ class FieldMask
         }
         $pool->internalAddGeneratedFile(
             '
-ï¿½
+ß
  google/protobuf/field_mask.protogoogle.protobuf"
 	FieldMask
-paths (	Bï¿½
-com.google.protobufBFieldMaskProtoPZ2google.golang.org/protobuf/types/known/fieldmaskpbï¿½ï¿½GPBï¿½Google.Protobuf.WellKnownTypesbproto3'
+paths (	B…
+com.google.protobufBFieldMaskProtoPZ2google.golang.org/protobuf/types/known/fieldmaskpbø¢GPBªGoogle.Protobuf.WellKnownTypesbproto3'
         , true);
 
         static::$is_initialized = true;

@@ -4,9 +4,9 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.8
+ * @version         1.2.0
  * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
+ * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
@@ -78,7 +78,7 @@ final class DeveloperBoard {
 		Helper::get_instance()->remove_settings();
 
 		/** Return JSON result. */
-		echo json_encode( true );
+		echo wp_json_encode( true );
 
 		/** Exit. */
 		wp_die();

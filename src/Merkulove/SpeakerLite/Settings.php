@@ -4,9 +4,9 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.8
+ * @version         1.2.0
  * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
+ * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
@@ -140,9 +140,9 @@ final class Settings {
             $link = '?page=mdp_speaker_lite_settings&tab=' . $tab;
 
             ?>
-            <a class="<?php esc_attr_e( implode( ' ', $classes ) ); ?>" href="<?php esc_attr_e( $link ); ?>">
-                <i class='material-icons mdc-list-item__graphic' aria-hidden='true'><?php esc_html_e( $value['icon'] ); ?></i>
-                <span class='mdc-list-item__text'><?php esc_html_e( $value['name'] ); ?></span>
+            <a class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" href="<?php echo esc_attr( $link ); ?>">
+                <i class='material-icons mdc-list-item__graphic' aria-hidden='true'><?php echo esc_html( $value['icon'] ); ?></i>
+                <span class='mdc-list-item__text'><?php echo esc_html( $value['name'] ); ?></span>
             </a>
             <?php
         }
@@ -357,112 +357,6 @@ final class Settings {
 	}
 
 	/**
-	 * Create Voice Tab.
-	 *
-	 * @since 1.0.0
-	 * @access public
-	 **/
-    public function tab_voice() {
-
-	    /** Voice Tab. */
-	    $group_name = 'SpeakerOptionsGroup';
-	    $section_id = 'mdp_speaker_lite_pluginPage_section';
-	    register_setting( $group_name, 'mdp_speaker_lite_settings' );
-	    add_settings_section( $section_id, '', null, $group_name );
-
-        /** Render Settings fields. */
-        if ( $this->options['dnd-api-key'] ) {
-
-            # Current Language.
-            add_settings_field( 'current_language', esc_html__( 'Voice example:', 'speaker-lite' ),       [SettingsFields::class, 'current_language'], $group_name, $section_id );
-
-            # Select Language.
-            add_settings_field( 'language', esc_html__( 'Select Language:', 'speaker-lite' ),        [SettingsFields::class, 'language' ], $group_name, $section_id );
-
-            # Audio profile.
-            add_settings_field( 'audio_profile', esc_html__( 'Audio Profile:', 'speaker-lite' ),     [SettingsFields::class, 'audio_profile' ], $group_name, $section_id );
-
-            # Speaking rate/speed.
-            add_settings_field( 'speaking_rate', esc_html__( 'Speaking Speed:', 'speaker-lite' ),    [SettingsFields::class, 'speaking_rate' ], $group_name, $section_id );
-
-            # Pitch.
-            add_settings_field( 'pitch', esc_html__( 'Pitch:', 'speaker-lite' ),                     [SettingsFields::class, 'pitch' ], $group_name, $section_id );
-
-            # Volume Gain
-            add_settings_field( 'volume', esc_html__( 'Volume Gain:', 'speaker-lite' ),              [SettingsFields::class, 'volume' ], $group_name, $section_id );
-
-
-            # Before Audio.
-            add_settings_field( 'before_audio', esc_html__( 'Before Audio:', 'speaker-lite' ),           [SettingsFields::class, 'before_audio' ], $group_name, $section_id );
-
-            # After Audio.
-            add_settings_field( 'after_audio', esc_html__( 'After Audio:', 'speaker-lite' ),             [SettingsFields::class, 'after_audio' ], $group_name, $section_id );
-
-            # Read the Title.
-            add_settings_field( 'read_title', esc_html__( 'Read the Title:', 'speaker-lite' ),           [SettingsFields::class, 'read_title' ], $group_name, $section_id );
-
-            # Automatic synthesis.
-            add_settings_field( 'auto_generation', esc_html__( 'Automatic synthesis:', 'speaker-lite' ), [SettingsFields::class, 'auto_generation' ], $group_name, $section_id );
-
-
-        }
-
-        # API Key.
-        add_settings_field( 'dnd_api_key', esc_html__( 'API Key File:', 'speaker-lite' ),            [SettingsFields::class, 'dnd_api_key'], $group_name, $section_id );
-
-    }
-
-	/**
-	 * Create Design Tab settings.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 **/
-	private function tab_design() {
-
-		/** Create Design Tab. */
-		$group = 'DesignOptionsGroup';
-		$section = 'mdp_speaker_lite_settings_page_design_section';
-		register_setting( $group, 'mdp_speaker_lite_design_settings' );
-		add_settings_section( $section, '', null, $group );
-
-		# Player Position.
-		add_settings_field( 'position', esc_html__( 'Player Position:', 'speaker-lite' ), [SettingsFields::class, 'position'], $group, $section );
-
-		# Player Style.
-		add_settings_field( 'style', esc_html__( 'Player Style:', 'speaker-lite' ), [SettingsFields::class, 'style'], $group, $section );
-
-		# Player background color.
-		add_settings_field( 'bgcolor', esc_html__( 'Background Color:', 'speaker-lite' ), [SettingsFields::class, 'bgcolor'], $group, $section );
-
-		# Download link.
-		add_settings_field( 'link', esc_html__( 'Download Link:', 'speaker-lite' ), [SettingsFields::class, 'link'], $group, $section );
-
-	}
-
-    /**
-     * Create Post Types Tab.
-     *
-     * @since 1.0.0
-     * @access private
-     **/
-    private function tab_post_types() {
-
-        /** Create Design Tab. */
-        $group = 'PostTypesOptionsGroup';
-        $section = 'mdp_speaker_lite_settings_page_post_types_section';
-        register_setting( $group, 'mdp_speaker_lite_post_types_settings' );
-        add_settings_section( $section, '', null, $group );
-
-        # Post Types.
-        add_settings_field( 'cpt_support', esc_html__( 'Post Types:', 'speaker-lite' ), [SettingsFields::class, 'cpt_support'], $group, $section );
-
-        # Default Templates.
-        add_settings_field('default_templates', esc_html__( 'Speech Templates:', 'speaker-lite' ), [SettingsFields::class, 'default_templates'], $group, $section );
-
-    }
-
-	/**
 	 * Create Custom CSS Tab.
 	 *
 	 * @since 1.0.0
@@ -502,14 +396,9 @@ final class Settings {
 	 **/
 	public function settings_init() {
 
-		/** Create Voice Tab. */
-		$this->tab_voice();
-
-		/** Create Design Tab. */
-		$this->tab_design();
-
-        /** Create Post Types Tab. */
-        $this->tab_post_types();
+        TabVoice::getInstance();
+        TabDesign::getInstance();
+        TabPostTypes::getInstance();
 
         /** Create Assignments Tab. */
         AssignmentsTab::get_instance()->add_settings();

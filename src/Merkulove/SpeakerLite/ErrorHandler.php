@@ -4,9 +4,9 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.1.8
+ * @version         1.2.0
  * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
- * @license         (ISC OR GPL-3.0)
+ * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
@@ -100,12 +100,12 @@ final class ErrorHandler {
         <div class="mdp-key-error">
             <?php
                 esc_html_e( 'Error: ', 'speaker-lite' );
-                esc_html_e( $msg );
+                echo esc_html( $msg );
                 echo "<br>";
                 esc_html_e( 'In: ', 'speaker-lite' );
-                esc_html_e( $file );
+                echo esc_html( $file );
                 esc_html_e( ' on line ', 'speaker-lite' );
-                esc_html_e( $line );
+                echo esc_html( $line );
 		    ?>
         </div>
         <p>
