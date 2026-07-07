@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -37,21 +37,6 @@ final class PluginHelper {
 	 * @since 1.0.0
 	 **/
 	private static $instance;
-
-	/**
-	 * Load the plugin text domain for translation.
-	 *
-	 * @since 1.0.0
-	 * @access public
-     *
-	 * @return void
-	 **/
-	public function load_plugin_textdomain() {
-
-		/** Loads plugin translated strings. */
-		load_plugin_textdomain( 'speaker-lite', false, dirname( SpeakerLite::$basename ) . '/languages/' );
-
-	}
 
 	/**
 	 * Apply remove filters.

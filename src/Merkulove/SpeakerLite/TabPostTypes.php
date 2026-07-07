@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -26,7 +26,7 @@ final class TabPostTypes {
 
 		$group = 'PostTypesOptionsGroup';
 		$section = 'mdp_speaker_lite_settings_page_post_types_section';
-		register_setting( $group, 'mdp_speaker_lite_post_types_settings' );
+		register_setting( $group, 'mdp_speaker_lite_post_types_settings', [ 'sanitize_callback' => [ Helper::class, 'sanitize_settings' ] ] );
 		add_settings_section( $section, '', null, $group );
 
 		add_settings_field(
@@ -148,6 +148,7 @@ final class TabPostTypes {
 	private static function get_cpt( $cpt = [] ) {
 
 		$defaults = [
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- static list of post types to skip, not a DB query.
 			'exclude' => [
 				'attachment',
 				'elementor_library',

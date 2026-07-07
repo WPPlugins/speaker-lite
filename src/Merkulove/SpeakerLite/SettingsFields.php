@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -259,9 +259,11 @@ final class SettingsFields {
 	 **/
 	public function render_nags() {
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin notice flag set by the Settings API redirect.
 		if ( ! isset( $_GET['settings-updated'] ) ) { return; }
 
-		if ( strcmp( $_GET['settings-updated'], 'true' ) === 0 ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin notice flag set by the Settings API redirect.
+		if ( strcmp( sanitize_text_field( wp_unslash( $_GET['settings-updated'] ) ), 'true' ) === 0 ) {
 
 			/** Render "Settings Saved" message. */
 			UI::get_instance()->render_snackbar( esc_html__( 'Settings saved!', 'speaker-lite' ) );

@@ -4,16 +4,24 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
  **/
 
+/** Exit if accessed directly. */
+if ( ! defined( 'ABSPATH' ) ) {
+	header( 'Status: 403 Forbidden' );
+	header( 'HTTP/1.1 403 Forbidden' );
+	exit;
+}
+
 use Merkulove\SpeakerLite\SpeakerCaster;
 
 /** @noinspection PhpUnused */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- name kept for WPBakery (VC) integration back-compatibility.
 class vceSpeaker {
 
 	/**
@@ -52,9 +60,11 @@ class vceSpeaker {
 		], $atts ) );
 
 		/** Prepare custom css from css_editor. */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- WPBakery (VC) core filter tag, not owned by this plugin.
 		$css_class = apply_filters( VC_SHORTCODE_CUSTOM_CSS_FILTER_TAG, vc_shortcode_custom_css_class( $css, '' ), 'vce_speaker', $atts );
 
 		ob_start(); ?>
+		<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_player() returns markup already escaped internally. ?>
 		<div class="mdp-vce-speaker-lite-box <?php echo esc_attr( $css_class ); ?>" ><?php echo SpeakerCaster::get_instance()->get_player(); ?></div>
 		<?php
 

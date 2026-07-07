@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -35,6 +35,13 @@
 
 namespace Merkulove\SpeakerLite;
 
+/** Exit if accessed directly. */
+if ( ! defined( 'ABSPATH' ) ) {
+	header( 'Status: 403 Forbidden' );
+	header( 'HTTP/1.1 403 Forbidden' );
+	exit;
+}
+
 if ( ! defined( 'HDOM_TYPE_ELEMENT' ) ) { define('HDOM_TYPE_ELEMENT', 1); }
 if ( ! defined( 'HDOM_TYPE_COMMENT' ) ) { define('HDOM_TYPE_COMMENT', 2); }
 if ( ! defined( 'HDOM_TYPE_TEXT' ) ) { define('HDOM_TYPE_TEXT', 3); }
@@ -53,10 +60,10 @@ if ( ! defined( 'HDOM_INFO_INNER' ) ) { define('HDOM_INFO_INNER', 5); }
 if ( ! defined( 'HDOM_INFO_OUTER' ) ) { define('HDOM_INFO_OUTER', 6); }
 if ( ! defined( 'HDOM_INFO_ENDSPACE' ) ) { define('HDOM_INFO_ENDSPACE', 7); }
 
-defined('DEFAULT_TARGET_CHARSET') || define('DEFAULT_TARGET_CHARSET', 'UTF-8');
-defined('DEFAULT_BR_TEXT') || define('DEFAULT_BR_TEXT', "\r\n");
-defined('DEFAULT_SPAN_TEXT') || define('DEFAULT_SPAN_TEXT', ' ');
-defined('MAX_FILE_SIZE') || define('MAX_FILE_SIZE', 600000);
+defined('DEFAULT_TARGET_CHARSET') || define('DEFAULT_TARGET_CHARSET', 'UTF-8'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- third-party library constant.
+defined('DEFAULT_BR_TEXT') || define('DEFAULT_BR_TEXT', "\r\n"); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- third-party library constant.
+defined('DEFAULT_SPAN_TEXT') || define('DEFAULT_SPAN_TEXT', ' '); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- third-party library constant.
+defined('MAX_FILE_SIZE') || define('MAX_FILE_SIZE', 600000); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- third-party library constant.
 if ( ! defined( 'HDOM_SMARTY_AS_TEXT' ) ) { define('HDOM_SMARTY_AS_TEXT', 1); }
 
 if ( ! function_exists( 'file_get_html' ) ) {
@@ -188,12 +195,12 @@ class simple_html_dom_node
 
 	function dump($show_attr = true, $depth = 0)
 	{
-		echo str_repeat("\t", $depth) . $this->tag;
+		echo esc_html( str_repeat("\t", $depth) . $this->tag );
 
 		if ($show_attr && count($this->attr) > 0) {
 			echo '(';
 			foreach ($this->attr as $k => $v) {
-				echo "[$k]=>\"$v\", ";
+				echo esc_html( "[$k]=>\"$v\", " );
 			}
 			echo ')';
 		}

@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -132,7 +132,8 @@ final class AdminStyles {
 		if ( null === $screen || $screen->base !== 'plugin-install' ) { return; }
 
 		/** Styles only for our plugin. */
-		if ( isset( $_GET['plugin'] ) && $_GET['plugin'] === 'speaker-lite' ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of the plugin-install screen query arg.
+		if ( isset( $_GET['plugin'] ) && 'speaker-lite' === sanitize_key( wp_unslash( $_GET['plugin'] ) ) ) {
 
 			wp_enqueue_style( 'mdp-speaker-lite-plugin-install', SpeakerLite::$url . 'css/plugin-install' . SpeakerLite::$suffix . '.css', [], SpeakerLite::$version );
 

@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -36,7 +36,7 @@ final class TabVoice {
 		/** Voice Tab. */
 		$group_name = 'SpeakerOptionsGroup';
 		$section_id = 'mdp_speaker_lite_pluginPage_section';
-		register_setting( $group_name, 'mdp_speaker_lite_settings' );
+		register_setting( $group_name, 'mdp_speaker_lite_settings', [ 'sanitize_callback' => [ Helper::class, 'sanitize_settings' ] ] );
 		add_settings_section( $section_id, '', null, $group_name );
 
 		$options = Settings::get_instance()->options;
@@ -283,6 +283,12 @@ final class TabVoice {
 
 					foreach ( $type as $row ) {
 
+						/** Allowed HTML for the voice/gender cells (contain <span>/<img> markup). */
+						$voice_allowed_html = [
+							'span' => [ 'class' => [], 'title' => [] ],
+							'img'  => [ 'src' => [], 'alt' => [] ],
+						];
+
 						echo wp_sprintf(
 							'<tr class="%1$s">
                                 <td class="mdp-lang-name">%2$s</td>
@@ -291,8 +297,8 @@ final class TabVoice {
                             </tr>',
 							esc_attr( $row['class'] ),
 							esc_html( $row['lang_name'] ),
-							$row[ 'voice' ],
-							$row[ 'gender' ]
+							wp_kses( $row[ 'voice' ], $voice_allowed_html ),
+							wp_kses( $row[ 'gender' ], $voice_allowed_html )
 						);
 
 					}
@@ -765,18 +771,60 @@ final class TabVoice {
 	 **/
 	public static function get_voice_type( $lang_name, $strtolower = true ): string {
 
-		$parts = explode( '-', $lang_name );
+		$name = (string) $lang_name;
 
-		if ( is_array( $parts ) ) {
+		/**
+		 * Known Google Cloud Text-to-Speech voice types.
+		 * Ordered from the most specific compound token to the least specific,
+		 * so e.g. "Chirp3-HD" is matched before "Chirp3" or "Chirp".
+		 **/
+		$known_types = [
+			'Chirp3-HD',
+			'Chirp3',
+			'Chirp-HD',
+			'Chirp',
+			'Neural2',
+			'Wavenet',
+			'Studio',
+			'Journey',
+			'Polyglot',
+			'Casual',
+			'News',
+			'Standard',
+		];
 
-			return isset( $parts[ 2 ] ) ?
-				$strtolower ?
-					strtolower( $parts[ 2 ] ) :
-					$parts[ 2 ] :
-				'unknown';
+		foreach ( $known_types as $type ) {
+
+			/** Match the type token delimited by hyphens or string boundaries, case-insensitive. */
+			if ( preg_match( '/(?:^|-)' . preg_quote( $type, '/' ) . '(?:-|$)/i', $name ) ) {
+
+				return $strtolower ? strtolower( $type ) : str_replace( '-', ' ', $type );
+
+			}
 
 		}
-		return 'unknown';
+
+		/**
+		 * Bare, single-token voice names (e.g. "Achernar", "Aoede", "Charon") are
+		 * the newer Chirp3 HD voices, which Google also lists without the
+		 * "lang-COUNTRY-Chirp3-HD-" prefix.
+		 **/
+		if ( '' !== $name && strpos( $name, '-' ) === false ) {
+
+			return $strtolower ? 'chirp3-hd' : 'Chirp3 HD';
+
+		}
+
+		/** Fallback: use the type segment if the name has the classic structure. */
+		$parts = explode( '-', $name );
+		if ( isset( $parts[2] ) && '' !== $parts[2] ) {
+
+			return $strtolower ? strtolower( $parts[2] ) : $parts[2];
+
+		}
+
+		/** Last resort: treat as Standard so Lite restrictions still apply predictably. */
+		return $strtolower ? 'standard' : 'Standard';
 
 	}
 

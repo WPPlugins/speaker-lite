@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -120,7 +120,7 @@ final class SpeakerCaster {
 	 * @since 1.0.0
 	 * @access public
 	 **/
-	public function part_speak( $html, $post_id ) {
+	public function part_speak( $html, $post_id, $client = null ) {
 
 		/**
 		 * Filters html part before speak it.
@@ -174,36 +174,50 @@ final class SpeakerCaster {
 		 */
 		$ssml = apply_filters( 'speaker_lite_before_synthesis', $ssml, $post_id );
 
-		/** Instantiates a client. */
-		$client = new TextToSpeechClient();
+		/** Reuse the caller's client when provided; otherwise create (and later close) our own. */
+		$own_client = ( null === $client );
+		if ( $own_client ) {
+			$client = new TextToSpeechClient();
+		}
 
-		$input = (new SynthesisInput())
-			->setSsml( $ssml );
+		try {
 
-		$voice = (new VoiceSelectionParams())
-			->setLanguageCode($lang_code)
-			->setName( $lang_name );
+			$input = ( new SynthesisInput() )
+				->setSsml( $ssml );
 
-		$options = Settings::get_instance()->options;
-		$request = (new SynthesizeSpeechRequest())
-			->setInput($input)
-			->setVoice($voice)
-			->setAudioConfig($this->get_audio_config( $options ));
+			$voice = ( new VoiceSelectionParams() )
+				->setLanguageCode( $lang_code )
+				->setName( $lang_name );
 
-		$response = $client->synthesizeSpeech($request);
+			$options = Settings::get_instance()->options;
+			$request = ( new SynthesizeSpeechRequest() )
+				->setInput( $input )
+				->setVoice( $voice )
+				->setAudioConfig( $this->get_audio_config( $options ) );
 
-		/** The response's audioContent is binary. */
-		$audioContent = $response->getAudioContent();
+			$response = $client->synthesizeSpeech( $request );
 
-		/** Get path to upload folder. */
-		$upload_dir     = wp_get_upload_dir();
-		$upload_basedir = $upload_dir['basedir'];
+			/** The response's audioContent is binary. */
+			$audioContent = $response->getAudioContent();
 
-		/** Path to audio file. */
-		$audio_file = $upload_basedir . '/speaker/tmp-' . uniqid( '', false ) . '-post-' . $post_id . '.mp3';
-		file_put_contents( $audio_file, $audioContent );
+			/** Get path to upload folder. */
+			$upload_dir     = wp_get_upload_dir();
+			$upload_basedir = $upload_dir['basedir'];
 
-		return $audio_file;
+			/** Path to audio file. */
+			$audio_file = $upload_basedir . '/speaker/tmp-' . uniqid( '', false ) . '-post-' . $post_id . '.mp3';
+			file_put_contents( $audio_file, $audioContent );
+
+			return $audio_file;
+
+		} finally {
+
+			/** Only close the client we created inside this method. */
+			if ( $own_client ) {
+				$client->close();
+			}
+
+		}
 
 	}
 
@@ -468,8 +482,14 @@ final class SpeakerCaster {
 		$response = wp_remote_get(
 			$url,
 			[
-				'timeout'     => 60,
-				'ssl_verify'  => false,
+				'timeout'    => 60,
+				/**
+				 * This is a loopback request to the site's own URL. As with WordPress
+				 * core loopback/cron requests, TLS verification is disabled by default
+				 * because self-signed or internal certificates on the same host commonly
+				 * fail verification (cURL error 60). Set the filter to true to force it on.
+				 **/
+				'sslverify'  => apply_filters( 'speaker_lite_loopback_sslverify', false ),
 			]
 		);
 
@@ -483,13 +503,27 @@ final class SpeakerCaster {
 			wp_send_json( $return );
 			wp_die();
 
-		} elseif ( wp_remote_retrieve_response_code( $response ) === 200 ) {
+		}
 
-			return wp_remote_retrieve_body( $response );
+		/** Any status other than 200 means we could not read the content — report it clearly. */
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $code ) {
+
+			$return = [
+				'success' => false,
+				'message' => sprintf(
+					/* translators: 1: HTTP status code, 2: request URL. */
+					esc_html__( 'Speaker could not read the post content (HTTP %1$d) from %2$s. If the site is behind HTTP authentication, a firewall, or has loopback requests disabled, audio cannot be generated.', 'speaker-lite' ),
+					$code,
+					esc_url_raw( $url )
+				),
+			];
+			wp_send_json( $return );
+			wp_die();
 
 		}
 
-		return false;
+		return wp_remote_retrieve_body( $response );
 
 	}
 
@@ -508,7 +542,8 @@ final class SpeakerCaster {
 	public static function speaker_lite_page_template( $template ) {
 
 		/** Change template for correct parsing content. */
-		if ( isset( $_GET['speaker-lite-template'] ) && 'speaker-lite' === $_GET['speaker-lite-template'] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag, no state change.
+		if ( isset( $_GET['speaker-lite-template'] ) && 'speaker-lite' === sanitize_text_field( wp_unslash( $_GET['speaker-lite-template'] ) ) ) {
 
 			/** Disable admin bar. */
 			show_admin_bar( false );
@@ -531,7 +566,8 @@ final class SpeakerCaster {
 	 */
 	public static function hide_admin_bar() {
 
-		if ( isset( $_GET['speaker_lite_speech_template'] ) && '1' === $_GET['speaker_lite_speech_template'] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag, no state change.
+		if ( isset( $_GET['speaker_lite_speech_template'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['speaker_lite_speech_template'] ) ) ) {
 
 			/** Hide admin bar for Speech Template Editor. */
 			show_admin_bar( false );
@@ -639,12 +675,14 @@ final class SpeakerCaster {
 		}
 
 		/** Don't show player if we parse content. */
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag, no state change.
 		if ( isset( $_GET['speaker-lite-ssml'] ) ) {
 			return false;
 		}
 
 		/** Don't show player if in Speech Template Editor. */
-		if ( isset( $_GET['speaker_lite_speech_template'] ) && '1' === $_GET['speaker_lite_speech_template'] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag, no state change.
+		if ( isset( $_GET['speaker_lite_speech_template'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['speaker_lite_speech_template'] ) ) ) {
 			return false;
 		}
 
@@ -673,7 +711,7 @@ final class SpeakerCaster {
 					<?php echo esc_html__( 'Download: ', 'speaker-lite' ) ?>
                     <a href="<?php echo esc_url( $audio_url ); ?>"
                        download=""
-                       title="<?php echo esc_attr__( 'Download: ', 'speaker-lite' ) . htmlentities( get_the_title( $id ) ); ?>"><?php echo htmlentities( get_the_title( $id ) ); ?></a>
+                       title="<?php echo esc_attr( __( 'Download: ', 'speaker-lite' ) . get_the_title( $id ) ); ?>"><?php echo esc_html( get_the_title( $id ) ); ?></a>
                 </p>
 			<?php endif; ?>
         </div>
@@ -926,7 +964,7 @@ final class SpeakerCaster {
 			<?php endif; ?>
             <span class="dashicons dashicons-clock"
                   title="<?php esc_html__( 'Date of creation', 'speaker-lite' ) ?>"></span>
-			<?php echo gmdate( "F d Y H:i:s", $f_time ); ?>
+			<?php echo esc_html( wp_date( 'F d Y H:i:s', $f_time ) ); ?>
         </div>
 		<?php
 
@@ -985,7 +1023,12 @@ final class SpeakerCaster {
 		check_ajax_referer( 'speaker-lite-nonce', 'security' );
 
 		/** Current post ID. */
-		$post_id = (int) $_POST['post_id'];
+		$post_id = isset( $_POST['post_id'] ) ? (int) $_POST['post_id'] : 0;
+
+		/** Capability Check: user must be able to edit this post. */
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_send_json_error( esc_html__( 'You are not allowed to do this.', 'speaker-lite' ), 403 );
+		}
 
 		/** Get path to upload folder. */
 		$upload_dir     = wp_get_upload_dir();
@@ -1015,6 +1058,11 @@ final class SpeakerCaster {
 
 		/** Security Check. */
 		check_ajax_referer( 'speaker-lite-nonce', 'security' );
+
+		/** Capability Check. */
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You are not allowed to do this.', 'speaker-lite' ), 403 );
+		}
 
 		/** Get Speech Template ID. */
 		$stid = filter_input( INPUT_POST, 'stid' );
@@ -1158,6 +1206,11 @@ final class SpeakerCaster {
 		/** Security Check. */
 		check_ajax_referer( 'speaker-lite-nonce', 'security' );
 
+		/** Capability Check. */
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( esc_html__( 'You are not allowed to do this.', 'speaker-lite' ), 403 );
+		}
+
 		/** Get Speech Template ID. */
 		$stid = filter_input( INPUT_POST, 'stid' );
 
@@ -1223,6 +1276,11 @@ final class SpeakerCaster {
 
 		/** Security Check. */
 		check_ajax_referer( 'speaker-lite-nonce', 'security' );
+
+		/** Capability Check. */
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( esc_html__( 'You are not allowed to do this.', 'speaker-lite' ), 403 );
+		}
 
 		/** Get Speech Template data. */
 		$st = filter_input( INPUT_POST, 'st' );
@@ -1401,6 +1459,14 @@ final class SpeakerCaster {
 		/** Security Check. */
 		check_ajax_referer( 'speaker-lite-nonce', 'security' );
 
+		/** Current post ID. */
+		$post_id = isset( $_POST['post_id'] ) ? (int) $_POST['post_id'] : 0;
+
+		/** Capability Check: user must be able to edit this post. */
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_send_json_error( esc_html__( 'You are not allowed to do this.', 'speaker-lite' ), 403 );
+		}
+
 		if ( ! ( PHP_VERSION_ID >= 80100 ) ) {
 			wp_send_json( [
 				'success' => false,
@@ -1408,9 +1474,6 @@ final class SpeakerCaster {
 			] );
 			wp_die();
 		}
-
-		/** Current post ID. */
-		$post_id = (int) $_POST['post_id'];
 
 		/** Get Speech Template ID. */
 		$stid = filter_input( INPUT_POST, 'stid' );
@@ -1468,21 +1531,33 @@ final class SpeakerCaster {
 
 		}
 
+		/** Create a single Text-to-Speech client and reuse it for every part. */
+		$client = new TextToSpeechClient();
+
 		/** Create audio file for each part. */
 		$audio_parts = [];
-		foreach ( $parts as $part ) {
+		try {
 
-			try {
+			foreach ( $parts as $part ) {
 
-				/** Convert HTML to temporary audio file. */
-				$audio_parts[] = $this->part_speak( $part, $post_id );
+				try {
 
-			} catch ( ApiException $e ) {
+					/** Convert HTML to temporary audio file. */
+					$audio_parts[] = $this->part_speak( $part, $post_id, $client );
 
-				/** Show error message. */
-				echo esc_html__( 'Caught exception: ' ) . $e->getMessage() . "\n";
+				} catch ( ApiException $e ) {
+
+					/** Show error message. */
+					echo esc_html__( 'Caught exception: ', 'speaker-lite' ) . esc_html( $e->getMessage() ) . "\n";
+
+				}
 
 			}
+
+		} finally {
+
+			/** Always release the client's connection. */
+			$client->close();
 
 		}
 

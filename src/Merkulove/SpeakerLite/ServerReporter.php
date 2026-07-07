@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -111,7 +111,7 @@ final class ServerReporter {
 	 **/
 	public function get_software() {
 		return [
-			'value' => $_SERVER['SERVER_SOFTWARE'],
+			'value' => isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '',
 		];
 	}
 
@@ -366,11 +366,8 @@ final class ServerReporter {
 		/** Time from Google. */
 		$google_time = $date->format( 'Y-m-d H:i:s e' );
 
-		/** Your Server time in 'GMT' */
-		$timezone = date_default_timezone_get();
-		date_default_timezone_set( 'GMT' );
-		$server_time = date('Y-m-d H:i:s e');
-		date_default_timezone_set( $timezone );
+		/** Your Server time in 'GMT' (timezone-safe, no runtime timezone change). */
+		$server_time = gmdate( 'Y-m-d H:i:s e' );
 
 		$to_time = strtotime( $google_time );
 		$from_time = strtotime( $server_time );
@@ -408,6 +405,7 @@ final class ServerReporter {
 	public function get_mysql_version() {
 		global $wpdb;
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off diagnostic read of server variables for the Status tab; caching not warranted.
 		$db_server_version = $wpdb->get_results( "SHOW VARIABLES WHERE `Variable_name` IN ( 'version_comment', 'innodb_version' )", OBJECT_K );
 
 		return [
@@ -458,7 +456,7 @@ final class ServerReporter {
 
 		foreach ( $paths_to_check as $dir => $description ) {
 
-			if ( ! is_writable( $dir ) ) {
+			if ( ! wp_is_writable( $dir ) ) {
 				$write_problems[] = $description;
 			}
 		}

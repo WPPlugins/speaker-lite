@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -80,17 +80,19 @@ final class Elementor {
 		if ( ! did_action( 'elementor/loaded' ) ) { return; }
 
 		/** Register custom widgets. */
-		add_action( 'elementor/widgets/widgets_registered', [$this, 'register_widgets'] );
+		add_action( 'elementor/widgets/register', [$this, 'register_widgets'] );
 
 	}
 
 	/**
 	 * Register new Elementor widgets.
 	 *
+	 * @param \Elementor\Widgets_Manager $widgets_manager - Elementor widgets manager.
+	 *
 	 * @since 1.0.0
 	 * @access public
 	 **/
-	public function register_widgets() {
+	public function register_widgets( $widgets_manager = null ) {
 
 		/** Load and register Elementor widgets. */
 		$path = SpeakerLite::$path . 'src/Merkulove/SpeakerLite/Elementor/widgets/';
@@ -105,8 +107,17 @@ final class Elementor {
 				$widget_class = $filename->getBasename( '.php' );
 				$widget_class = '\\' . str_replace( '.', '_', $widget_class );
 
-                /** @noinspection PhpFullyQualifiedNameUsageInspection */
-                \Elementor\Plugin::instance()->widgets_manager->register_widget_type( new $widget_class() );
+				/** Use the current registration API (Elementor 3.5+), fall back for older versions. */
+				if ( null !== $widgets_manager && method_exists( $widgets_manager, 'register' ) ) {
+
+					$widgets_manager->register( new $widget_class() );
+
+				} else {
+
+					/** @noinspection PhpFullyQualifiedNameUsageInspection */
+					\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new $widget_class() );
+
+				}
 
 			}
 

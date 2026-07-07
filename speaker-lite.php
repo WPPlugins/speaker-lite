@@ -5,11 +5,11 @@
  * Description: Create an audio version of your posts, with a selection of more than 400 voices across more than 40 languages and variants.
  * Author: Merkulove
  * License: GPLv3 or later
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author URI: https://1.envato.market/cc-merkulove
  * Requires PHP: 8.1
  * Requires at least: 6.0
- * Tested up to: 6.6
+ * Tested up to: 7.0
  * Text Domain: speaker-lite
  * Domain Path: /languages
  **/
@@ -187,8 +187,10 @@ final class SpeakerLite {
 	 **/
 	private function both_hooks() {
 
-		/** Load the plugin text domain for translation. */
-		PluginHelper::get_instance()->load_plugin_textdomain();
+		/**
+		 * Translations are loaded automatically by WordPress (since 4.6) for
+		 * plugins hosted on WordPress.org, so load_plugin_textdomain() is not needed.
+		 **/
 
 		/** Load plugin settings. */
 		Settings::get_instance();
@@ -329,7 +331,13 @@ final class SpeakerLite {
 			require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 		}
 
-		return get_plugin_data( __FILE__ );
+		/**
+		 * Do NOT translate header data here: this runs at plugin load time,
+		 * before `init`, and translating would trigger the WordPress 6.7+
+		 * "_load_textdomain_just_in_time was called incorrectly" notice.
+		 * Args: $markup = false, $translate = false.
+		 **/
+		return get_plugin_data( __FILE__, false, false );
 
 	}
 

@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -299,21 +299,21 @@ final class Settings {
         <h6 class="mdc-list-group__subheader"><?php echo esc_html__( 'Helpful links', 'speaker-lite' ) ?></h6>
 
         <a class="mdc-list-item" href="https://docs.merkulov.design/speaker-lite/" target="_blank">
-            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html__( 'collections_bookmark' ) ?></i>
+            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html( 'collections_bookmark' ) ?></i>
             <span class="mdc-list-item__text"><?php echo esc_html__( 'Documentation', 'speaker-lite' ) ?></span>
         </a>
 
         <a class="mdc-list-item" href="https://wordpress.org/support/plugin/speaker-lite/" target="_blank">
-            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html__( 'mail' ) ?></i>
+            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html( 'mail' ) ?></i>
             <span class="mdc-list-item__text"><?php echo esc_html__( 'Get help', 'speaker-lite' ) ?></span>
         </a>
         <a class="mdc-list-item" href="https://wordpress.org/support/plugin/speaker-lite/reviews/#new-post" target="_blank">
-            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html__( 'thumb_up' ) ?></i>
+            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html( 'thumb_up' ) ?></i>
             <span class="mdc-list-item__text"><?php echo esc_html__( 'Rate this plugin', 'speaker-lite' ) ?></span>
         </a>
 
         <a class="mdc-list-item" href="https://1.envato.market/cc-merkulove" target="_blank">
-            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html__( 'store' ) ?></i>
+            <i class="material-icons mdc-list-item__graphic" aria-hidden="true"><?php echo esc_html( 'store' ) ?></i>
             <span class="mdc-list-item__text"><?php echo esc_html__( 'More plugins', 'speaker-lite' ) ?></span>
         </a>
 		<?php
@@ -369,7 +369,7 @@ final class Settings {
 		$section_id = 'mdp_speaker_lite_settings_page_css_section';
 
 		/** Create settings section. */
-		register_setting( $group_name, 'mdp_speaker_lite_css_settings' );
+		register_setting( $group_name, 'mdp_speaker_lite_css_settings', [ 'sanitize_callback' => [ Helper::class, 'sanitize_settings' ] ] );
 		add_settings_section( $section_id, '', null, $group_name );
 
     }
@@ -383,7 +383,7 @@ final class Settings {
     private function tab_go_pro() {
 
         /** Go Pro Tab. */
-        register_setting( 'SpeakerGoProOptionsGroup', 'mdp_speaker_lite_go_pro_settings' );
+        register_setting( 'SpeakerGoProOptionsGroup', 'mdp_speaker_lite_go_pro_settings', [ 'sanitize_callback' => [ Helper::class, 'sanitize_settings' ] ] );
         add_settings_section( 'mdp_speaker_settings_page_gp_pro_section', '', null, 'SpeakerGoProOptionsGroup' );
 
     }
@@ -558,8 +558,9 @@ final class Settings {
         }
 
         /** Tab selected by user. */
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab switch, no state change.
         if ( isset ( $_GET['tab'] ) ) {
-            $tab = filter_input( INPUT_GET, 'tab' );
+            $tab = sanitize_key( filter_input( INPUT_GET, 'tab' ) );
         }
 
         /** If the min requirements are not met and selected hidden tab - show the status tab. */
@@ -626,7 +627,8 @@ final class Settings {
 		$results = wp_parse_args( $custom_css_settings, $results );
 
 		/** Reset API Key on fatal error. */
-        if ( isset( $_GET['reset-api-key'] ) && '1' === $_GET['reset-api-key'] ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only recovery flag, capability is checked in reset_api_key().
+        if ( isset( $_GET['reset-api-key'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['reset-api-key'] ) ) ) {
 
             $this->reset_api_key();
 
@@ -650,15 +652,19 @@ final class Settings {
      **/
 	private function reset_api_key() {
 
+	    /** Only administrators may reset the API key. */
+	    if ( ! current_user_can( 'manage_options' ) ) { return; }
+
 	    /** Remove API Key. */
         $options = get_option( 'mdp_speaker_lite_settings' );
+        if ( ! is_array( $options ) ) { $options = []; } // Option is `false` when unset (PHP 8.1+).
         $options['dnd-api-key'] = '';
 
         /** Save new value. */
         update_option( 'mdp_speaker_lite_settings', $options );
 
         /** Go to first tab. */
-        wp_redirect( admin_url( '/admin.php?page=mdp_speaker_lite_settings&tab=voice' ) );
+        wp_safe_redirect( admin_url( '/admin.php?page=mdp_speaker_lite_settings&tab=voice' ) );
         exit;
 
     }

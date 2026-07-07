@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -171,6 +171,32 @@ final class Helper {
 
 		/** URL to audio folder. */
 		return $upload_baseurl . '/speaker/';
+
+	}
+
+	/**
+	 * Recursively sanitize a plugin setting value (scalar or array).
+	 * Used as the `sanitize_callback` for register_setting().
+	 *
+	 * @param mixed $value - Raw option value coming from the settings form.
+	 *
+	 * @since 1.2.1
+	 * @access public
+	 *
+	 * @return mixed - Sanitized value with the same structure.
+	 **/
+	public static function sanitize_settings( $value ) {
+
+		if ( is_array( $value ) ) {
+			return array_map( [ __CLASS__, 'sanitize_settings' ], $value );
+		}
+
+		if ( is_string( $value ) ) {
+			/** Preserve newlines (needed for Custom CSS / before-after text). */
+			return sanitize_textarea_field( $value );
+		}
+
+		return $value;
 
 	}
 

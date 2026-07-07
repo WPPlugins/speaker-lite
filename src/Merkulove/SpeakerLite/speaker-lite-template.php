@@ -9,8 +9,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -35,8 +35,8 @@ if ( have_posts() ) {
         the_post();
 
         /** Include title in audio version? */
-        $options = Settings::get_instance()->options;
-        if ( 'on' === $options['read_title'] ) {
+        $speaker_lite_options = Settings::get_instance()->options;
+        if ( 'on' === $speaker_lite_options['read_title'] ) {
             ?><h1><?php the_title(); ?></h1><break time="1s"></break><?php
         }
 

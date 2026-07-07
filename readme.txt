@@ -3,9 +3,9 @@ Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
 Tags: speaker, ssml, voice, text to speech, google speech
 Requires at least: 6.0
-Tested up to: 6.6
+Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,7 +51,7 @@ Flexible design features allow you to customize the appearance of the player to 
 
 = Ready to work in any environment =
 
-We continuously monitor the latest innovations and trends in the development universe. And they prepared a plugin to work with the newest version of PHP. However, you can use the plugin on older versions as well. The Speaker Lite is compatible with the PHP version starting from 5.6 and up to most recent stable versions.
+We continuously monitor the latest innovations and trends in the development universe. And they prepared a plugin to work with the newest version of PHP. The Speaker Lite requires PHP version 8.1 or higher and is compatible up to the most recent stable versions.
 
 = Reliability and Compatibility  =
 
@@ -126,6 +126,17 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.3.0 =
+* **WordPress 7.0:** Tested and compatible with WordPress 7.0.
+* **Fixed:** "Translation loading triggered too early" notice on WordPress 6.7+.
+* **Fixed:** Elementor widget not registering on recent Elementor versions (updated to the current registration API).
+* **Fixed:** New Google voices (Chirp3 HD and others) now display their real voice type instead of "unknown".
+* **Fixed:** Audio generation failing with an SSL certificate error on local or self-signed environments.
+* **Fixed:** PHP 8.1 "Automatic conversion of false to array" notice on the Assignments tab.
+* **Improved:** Clearer error message when the post content cannot be read (for example, sites behind HTTP authentication or a firewall).
+* **Security:** Added capability checks to admin actions, escaped output, and sanitized inputs and settings.
+* **Performance:** Reuse the Text-to-Speech connection for multi-part audio and cache environment checks to speed up the settings page.
 
 = 1.2.0 =
 * **Google Cloud Text-to-Speech:** Library updated to version 1.8.5 for improved performance and stability.

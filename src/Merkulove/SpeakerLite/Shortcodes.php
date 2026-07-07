@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -92,7 +92,8 @@ final class Shortcodes {
 		$atts['strength'] = trim( wp_strip_all_tags( $atts['strength'] ) );
 
 		/** Show shortcodes only for our parser. Hide on frontend. */
-		if ( isset( $_GET['speaker-lite-ssml'] ) && $_GET['speaker-lite-ssml'] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only parser flag, no state change.
+		if ( isset( $_GET['speaker-lite-ssml'] ) && sanitize_text_field( wp_unslash( $_GET['speaker-lite-ssml'] ) ) ) {
 
 			return '<break time="' . esc_attr( $atts['time'] ) . '" strength="' . esc_attr( $atts['strength'] ) . '" />';
 
@@ -122,7 +123,8 @@ final class Shortcodes {
         $tag = $atts['tag'];
 
 		/** Show shortcodes only for our parser. Hide on frontend. */
-		if ( isset( $_GET['speaker-lite-ssml'] ) && $_GET['speaker-lite-ssml'] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only parser flag, no state change.
+		if ( isset( $_GET['speaker-lite-ssml'] ) && sanitize_text_field( wp_unslash( $_GET['speaker-lite-ssml'] ) ) ) {
 
 			return '<' . $tag . ' speaker-lite-mute="">' . do_shortcode( $content ) . '</' . $tag . '>';
 

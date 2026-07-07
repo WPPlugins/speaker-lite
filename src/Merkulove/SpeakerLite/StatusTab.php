@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -57,7 +57,7 @@ final class StatusTab {
 	public function add_settings() {
 
 		/** Status Tab. */
-		register_setting( 'SpeakerStatusOptionsGroup', 'mdp_speaker_lite_status_settings' );
+		register_setting( 'SpeakerStatusOptionsGroup', 'mdp_speaker_lite_status_settings', [ 'sanitize_callback' => [ Helper::class, 'sanitize_settings' ] ] );
 		add_settings_section( 'mdp_speaker_lite_settings_page_status_section', '', null, 'SpeakerStatusOptionsGroup' );
 
 	}
@@ -155,7 +155,7 @@ final class StatusTab {
         $changelog = str_replace( ["+ ", "- "], [$changelog_green, $changelog_orange], $changelog );
 		?>
 
-        <div class="mdc-changelog"><?php echo Parsedown::instance()->text( $changelog ); ?></div>
+        <div class="mdc-changelog"><?php echo wp_kses_post( Parsedown::instance()->text( $changelog ) ); ?></div>
 
         <?php
     }

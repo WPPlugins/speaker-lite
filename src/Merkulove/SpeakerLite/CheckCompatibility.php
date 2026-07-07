@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -39,6 +39,14 @@ final class CheckCompatibility {
     public $admin_messages = [];
 
     /**
+     * Keys of failed initial (bootstrap) checks. Translated to messages later, on `admin_notices`.
+     *
+     * @var array
+     * @since 1.2.1
+     **/
+    public $failed_checks = [];
+
+    /**
      * The one true CheckCompatibility.
      *
      * @var CheckCompatibility
@@ -61,22 +69,67 @@ final class CheckCompatibility {
         /** Flag to indicate failed checks. */
         $pass = true;
 
-        /** Plugin require PHP 5.6 or higher. */
-        $php_version = $this->check_php_version( $show_message );
-        if ( false ===  $php_version ) { $pass = false; }
+        /** Reset failed checks list. */
+        $this->failed_checks = [];
 
-        /** Plugin require cURL extension. */
-        $curl = $this->check_curl( $show_message );
-        if ( false ===  $curl ) { $pass = false; }
+        /**
+         * This method runs on `plugins_loaded` — before `init`. Only lightweight,
+         * translation-free checks may run here: calling any translation function
+         * (__/esc_html__) before `init` triggers the WordPress 6.7+
+         * "_load_textdomain_just_in_time was called incorrectly" notice.
+         * Detailed, translated diagnostics (including server time sync) are shown
+         * on the Status tab (see do_settings_checks), which runs in the admin
+         * area after `init`.
+         **/
 
-        /** Plugin require correct Time. */
-        $curl = $this->check_server_time( $show_message );
-        if ( false ===  $curl ) { $pass = false; }
+        /** Plugin requires PHP 8.1 or higher. */
+        if ( ! defined( 'PHP_VERSION_ID' ) || PHP_VERSION_ID < 80100 ) {
+            $pass = false;
+            $this->failed_checks[] = 'php';
+        }
 
-        /** Add handler to show admin messages. */
-        $this->admin_notices( $show_message );
+        /** Plugin requires the cURL extension. */
+        if ( ! extension_loaded( 'curl' ) && ! function_exists( 'curl_version' ) ) {
+            $pass = false;
+            $this->failed_checks[] = 'curl';
+        }
+
+        /** Defer any admin messages until `admin_notices` (fires after `init`). */
+        if ( $show_message && ! empty( $this->failed_checks ) ) {
+            add_action( 'admin_notices', [ $this, 'show_initial_check_messages' ] );
+        }
 
         return $pass;
+
+    }
+
+    /**
+     * Render initial (bootstrap) environment check messages in the admin area.
+     * Runs on `admin_notices` (after `init`) so translations load safely.
+     *
+     * @since 1.2.1
+     * @access public
+     *
+     * @return void
+     **/
+    public function show_initial_check_messages() {
+
+        $messages = [
+            'php'  => esc_html__( 'The minimum PHP version required for Speaker plugin is 8.1.0.', 'speaker-lite' ),
+            'curl' => esc_html__( 'You must enable CURL (Client URL Library) in PHP. Contact the support service of your hosting provider. They know what to do.', 'speaker-lite' ),
+        ];
+
+        foreach ( $this->failed_checks as $key ) {
+
+            if ( ! isset( $messages[ $key ] ) ) { continue; }
+            ?>
+            <div class="settings-error notice notice-error">
+                <h4><?php esc_html_e( 'Speaker Lite', 'speaker-lite' ); ?></h4>
+                <p><?php echo esc_html( $messages[ $key ] ); ?></p>
+            </div>
+            <?php
+
+        }
 
     }
 
@@ -236,17 +289,17 @@ final class CheckCompatibility {
      * @since 1.0.0
      * @access private
      *
-     * @return bool - true if php version is 5.6 or higher, false otherwise.
+     * @return bool - true if php version is 8.1 or higher, false otherwise.
      **/
     private function check_php_version( $show_message = true ) {
 
-        /** Plugin require PHP 5.6 or higher. */
-        $res = ! ( ! defined( 'PHP_VERSION_ID' ) || PHP_VERSION_ID < 50600 );
+        /** Plugin require PHP 8.1 or higher. */
+        $res = ! ( ! defined( 'PHP_VERSION_ID' ) || PHP_VERSION_ID < 80100 );
 
         /** If we need to show message in admin area. */
         if ( false === $res && $show_message ) {
 
-            $this->admin_messages[] = esc_html__( 'The minimum PHP version required for Speaker plugin is 5.6.0.', 'speaker-lite' );
+            $this->admin_messages[] = esc_html__( 'The minimum PHP version required for Speaker plugin is 8.1.0.', 'speaker-lite' );
 
         }
 
@@ -391,8 +444,19 @@ final class CheckCompatibility {
      **/
     private function check_server_time( $show_message = true ) {
 
-        /** Get server time and compare it with NTP. */
-        $server_time = ServerReporter::get_instance()->get_server_time();
+        /**
+         * Cache the result for an hour. get_server_time() performs a remote request,
+         * and do_settings_checks() is called more than once per settings-page render,
+         * so without caching every page view triggered several external round-trips.
+         **/
+        $server_time = get_transient( 'speaker_lite_server_time_check' );
+        if ( false === $server_time || ! is_array( $server_time ) ) {
+
+            $server_time = ServerReporter::get_instance()->get_server_time();
+            set_transient( 'speaker_lite_server_time_check', $server_time, HOUR_IN_SECONDS );
+
+        }
+
         $check = ! $server_time['warning'];
 
         /** If we need to show message in admin area. */

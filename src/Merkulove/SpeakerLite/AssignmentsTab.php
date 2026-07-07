@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -106,7 +106,7 @@ final class AssignmentsTab {
 	public function add_settings() {
 
 		/** Assignment Tab. */
-		register_setting( 'SpeakerAssignmentsOptionsGroup', 'mdp_speaker_lite_assignments_settings' );
+		register_setting( 'SpeakerAssignmentsOptionsGroup', 'mdp_speaker_lite_assignments_settings', [ 'sanitize_callback' => [ Helper::class, 'sanitize_settings' ] ] );
 		add_settings_section( 'mdp_speaker_lite_settings_page_assignments_section', '', null, 'SpeakerAssignmentsOptionsGroup' );
 
 	}
@@ -119,6 +119,11 @@ final class AssignmentsTab {
 	public function render_assignments() {
 
 		$optval = get_option( 'mdp_speaker_lite_assignments_settings' );
+
+		/** Ensure we have an array before assigning keys (option is `false` when unset — PHP 8.1+). */
+		if ( ! is_array( $optval ) ) {
+			$optval = [];
+		}
 
 		/**
 		 * Output options list for select
@@ -233,7 +238,7 @@ final class AssignmentsTab {
         <div id="mdp-assign-box">
 
             <div class="mdp-all-fields">
-                <p><?php esc_html_e( 'By selecting the specific assignments you can limit where plugin should or shouldn\'t be published. To have it published on all pages, simply do not specify any assignments.' ); ?></p>
+                <p><?php esc_html_e( 'By selecting the specific assignments you can limit where plugin should or shouldn\'t be published. To have it published on all pages, simply do not specify any assignments.', 'speaker-lite' ); ?></p>
                 <div class="mdp-panel mdp-panel-box mdp-matching-method mdp-margin">
                     <h4><?php esc_html_e( 'Matching Method', 'speaker-lite' ); ?></h4>
                     <p><?php esc_html_e( 'Should all or any assignments be matched?', 'speaker-lite' ); ?></p>
@@ -260,7 +265,15 @@ final class AssignmentsTab {
                         </p>
                         <select class="wp-content chosen-select" multiple="multiple">
                             <option value=""></option>
-							<?php echo implode( "", $options ) ?>
+							<?php
+							echo wp_kses(
+								implode( '', $options ),
+								[
+									'option'   => [ 'value' => [], 'selected' => [] ],
+									'optgroup' => [ 'label' => [] ],
+								]
+							);
+							?>
                         </select>
                     </div>
 
@@ -325,7 +338,7 @@ final class AssignmentsTab {
 							<?php esc_html_e( 'The date and time assignments use the date/time of your servers, not that of the visitors system.', 'speaker-lite' ); ?>
                             <br>
 							<?php esc_html_e( 'Current date/time:', 'speaker-lite' ); ?>
-                            <strong><?php echo gmdate( "d.m.Y H:i" ); ?></strong>
+                            <strong><?php echo esc_html( wp_date( 'd.m.Y H:i' ) ); ?></strong>
                         </p>
                     </div>
 
@@ -648,12 +661,10 @@ return $result;</pre>
 		}
 
 		// Current URL
-		if ( ! isset( $_SERVER["HTTPS"] ) || ( $_SERVER["HTTPS"] != 'on' ) ) {
-			$currentUrl = 'http://' . $_SERVER["SERVER_NAME"];
-		} else {
-			$currentUrl = 'https://' . $_SERVER["SERVER_NAME"];
-		}
-		$currentUrl .= $_SERVER["REQUEST_URI"];
+		$server_name = isset( $_SERVER['SERVER_NAME'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_NAME'] ) ) : '';
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$is_https    = isset( $_SERVER['HTTPS'] ) && 'on' === sanitize_text_field( wp_unslash( $_SERVER['HTTPS'] ) );
+		$currentUrl  = ( $is_https ? 'https://' : 'http://' ) . $server_name . $request_uri;
 
 		switch ( $assignment->menuItems ) {
 			case 0: // Ignore
@@ -833,12 +844,10 @@ return $result;</pre>
 	protected function URL( $assignment ) {
 
 		/** Current URL. */
-		if ( ! isset( $_SERVER["HTTPS"] ) || ( $_SERVER["HTTPS"] != 'on' ) ) {
-			$curUrl = 'http://' . $_SERVER["SERVER_NAME"];
-		} else {
-			$curUrl = 'https://' . $_SERVER["SERVER_NAME"];
-		}
-		$curUrl .= $_SERVER["REQUEST_URI"];
+		$server_name = isset( $_SERVER['SERVER_NAME'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_NAME'] ) ) : '';
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$is_https    = isset( $_SERVER['HTTPS'] ) && 'on' === sanitize_text_field( wp_unslash( $_SERVER['HTTPS'] ) );
+		$curUrl      = ( $is_https ? 'https://' : 'http://' ) . $server_name . $request_uri;
 
 		$URLVal = (array) preg_split( '/\r\n|[\r\n]/', $assignment->URLVal );
 		$URLVal = array_filter( $URLVal, function ( $value ) {
@@ -907,36 +916,16 @@ return $result;</pre>
 			$result = - 1;
 		}
 
-		$php .= ';return true;';
+		/**
+		 * Custom PHP assignments are intentionally disabled.
+		 *
+		 * Executing arbitrary, admin-supplied PHP via eval() is not permitted by
+		 * the WordPress.org Plugin Guidelines and is a security risk. The condition
+		 * is therefore treated as "Ignore" (-1) so it never affects page matching.
+		 **/
+		unset( $php );
 
-		/** Evaluate the script. */
-		ob_start();
-		$pass = (bool) eval( $php );
-		ob_end_clean();
-
-		switch ( $assignment->PHP ) {
-
-			case 1: // Include
-				$result = false;
-				if ( $pass ) {
-					$result = true;
-				}
-
-				break;
-
-			case 2: // Exclude
-				$result = true;
-				if ( $pass ) {
-					$result = false;
-				}
-				break;
-
-			default: // Ignore
-				$result = - 1;
-				break;
-		}
-
-		return $result;
+		return - 1;
 	}
 
 	/**
@@ -1043,7 +1032,7 @@ return $result;</pre>
 		foreach ( $arr as $item ) {
 			?>
             <option
-            value="<?php echo esc_attr( $menu_slug . "+" . $item->ID ); ?>"><?php echo str_repeat( "-", $level ) . " " . $item->title . " (" . $item->type_label . ")"; ?></option><?php
+            value="<?php echo esc_attr( $menu_slug . "+" . $item->ID ); ?>"><?php echo esc_html( str_repeat( "-", $level ) . " " . $item->title . " (" . $item->type_label . ")" ); ?></option><?php
 			if ( count( $item->wpse_children ) ) {
 				$this->printMenuTree( $item->wpse_children, $menu_slug, $level + 1 );
 			}

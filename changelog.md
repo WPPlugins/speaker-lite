@@ -1,5 +1,17 @@
 ### Changelog
 
+#### **1.3.0** – 7 July 2026
+
+* **WordPress 7.0:** Tested and compatible with WordPress 7.0.
+* **Fixed:** "Translation loading triggered too early" notice on WordPress 6.7+.
+* **Fixed:** Elementor widget not registering on recent Elementor versions (updated to the current registration API).
+* **Fixed:** New Google voices (Chirp3 HD and others) now display their real voice type instead of "unknown".
+* **Fixed:** Audio generation failing with an SSL certificate error on local or self-signed environments.
+* **Fixed:** PHP 8.1 "Automatic conversion of false to array" notice on the Assignments tab.
+* **Improved:** Clearer error message when the post content cannot be read (for example, sites behind HTTP authentication or a firewall).
+* **Security:** Added capability checks to admin actions, escaped output, and sanitized inputs and settings.
+* **Performance:** Reuse the Text-to-Speech connection for multi-part audio and cache environment checks to speed up the settings page.
+
 #### **1.2.0** – 23 August 2024
 
 * **Google Cloud Text-to-Speech:** Library updated to version 1.8.5 for improved performance and stability.

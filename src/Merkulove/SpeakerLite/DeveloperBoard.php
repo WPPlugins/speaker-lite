@@ -4,8 +4,8 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.2.0
- * @copyright       Copyright (C) 2018 - 2024 Merkulove ( https://merkulov.design/ ). All rights reserved.
+ * @version         1.3.0
+ * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
  * @support         help@merkulov.design
@@ -71,6 +71,11 @@ final class DeveloperBoard {
 		/** Check nonce for security. */
 		check_ajax_referer( 'reset_settings', 'nonce' );
 
+		/** Capability Check. */
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( 'You are not allowed to do this.', 403 );
+		}
+
 		/** Do we need to do a full reset? */
 		if ( empty( $_POST['doReset'] ) ) { wp_die( 'Wrong Parameter Value.' ); }
 
@@ -115,7 +120,7 @@ final class DeveloperBoard {
 		/** Developer Tab. */
 		$group = 'SpeakerDeveloperOptionsGroup';
 		$section = 'mdp_speaker_lite_settings_page_developer_section';
-		register_setting( $group, 'mdp_speaker_lite_developer_settings' );
+		register_setting( $group, 'mdp_speaker_lite_developer_settings', [ 'sanitize_callback' => [ Helper::class, 'sanitize_settings' ] ] );
 		add_settings_section( $section, '', null, $group );
 
 		/** Reset Settings. */
