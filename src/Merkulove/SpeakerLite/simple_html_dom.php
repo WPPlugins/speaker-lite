@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.3.0
+ * @version         1.3.2
  * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -1467,6 +1467,9 @@ class simple_html_dom
 		'span' => 1,
 		'table' => 1
 	);
+	/** Declared to avoid the PHP 8.2 dynamic property deprecation; the constructor sets it when tags are not forced closed. */
+	protected $optional_closing_array = array();
+
 	protected $optional_closing_tags = array(
 		// Not optional, see
 		// https://www.w3.org/TR/html/textlevel-semantics.html#the-b-element

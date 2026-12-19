@@ -3,7 +3,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.3.0
+ * @version         1.3.2
  * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -187,12 +187,21 @@
             $( '#mdp-speaker-lite-settings-language-code' ).val( lang_code );
             $( '#mdp-speaker-lite-settings-language' ).val( voice_name );
 
-            // Update Audio Sample.
+            // Update Audio Sample. Every voice has a WAV sample, only older voices have MP3.
             let audio = $( '.mdp-now-used audio' );
-            $( '.mdp-now-used audio source:nth-child(1)' ).attr( 'src', 'https://cloud.google.com/text-to-speech/docs/audio/' + voice_name + '.mp3' );
-            $( '.mdp-now-used audio source:nth-child(2)' ).attr( 'src', 'https://cloud.google.com/text-to-speech/docs/audio/' + voice_name + '.wav' );
+            let sampleUrl = 'https://docs.cloud.google.com/static/text-to-speech/docs/audio/' + encodeURIComponent( voice_name );
+            $( '.mdp-now-used audio source:nth-child(1)' ).attr( 'src', sampleUrl + '.wav' );
+            $( '.mdp-now-used audio source:nth-child(2)' ).attr( 'src', sampleUrl + '.mp3' );
+            $( '.mdp-now-used .mdp-sample-unavailable' ).hide();
+            audio.show();
             audio[0].pause();
             audio[0].load();
+        } );
+
+        /** Show a note instead of a dead player when Google has no sample for the voice. */
+        $( '.mdp-now-used audio source:last-child' ).on( 'error', function () {
+            $( '.mdp-now-used audio' ).hide();
+            $( '.mdp-now-used .mdp-sample-unavailable' ).show();
         } );
 
         /** Select Language on load. */

@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.3.0
+ * @version         1.3.2
  * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -82,8 +82,8 @@ final class CheckCompatibility {
          * area after `init`.
          **/
 
-        /** Plugin requires PHP 8.1 or higher. */
-        if ( ! defined( 'PHP_VERSION_ID' ) || PHP_VERSION_ID < 80100 ) {
+        /** Plugin requires PHP 8.2 or higher. */
+        if ( ! defined( 'PHP_VERSION_ID' ) || PHP_VERSION_ID < 80200 ) {
             $pass = false;
             $this->failed_checks[] = 'php';
         }
@@ -115,7 +115,7 @@ final class CheckCompatibility {
     public function show_initial_check_messages() {
 
         $messages = [
-            'php'  => esc_html__( 'The minimum PHP version required for Speaker plugin is 8.1.0.', 'speaker-lite' ),
+            'php'  => esc_html__( 'The minimum PHP version required for Speaker plugin is 8.2.0.', 'speaker-lite' ),
             'curl' => esc_html__( 'You must enable CURL (Client URL Library) in PHP. Contact the support service of your hosting provider. They know what to do.', 'speaker-lite' ),
         ];
 
@@ -289,17 +289,17 @@ final class CheckCompatibility {
      * @since 1.0.0
      * @access private
      *
-     * @return bool - true if php version is 8.1 or higher, false otherwise.
+     * @return bool - true if php version is 8.2 or higher, false otherwise.
      **/
     private function check_php_version( $show_message = true ) {
 
-        /** Plugin require PHP 8.1 or higher. */
-        $res = ! ( ! defined( 'PHP_VERSION_ID' ) || PHP_VERSION_ID < 80100 );
+        /** Plugin require PHP 8.2 or higher. */
+        $res = ! ( ! defined( 'PHP_VERSION_ID' ) || PHP_VERSION_ID < 80200 );
 
         /** If we need to show message in admin area. */
         if ( false === $res && $show_message ) {
 
-            $this->admin_messages[] = esc_html__( 'The minimum PHP version required for Speaker plugin is 8.1.0.', 'speaker-lite' );
+            $this->admin_messages[] = esc_html__( 'The minimum PHP version required for Speaker plugin is 8.2.0.', 'speaker-lite' );
 
         }
 

@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.3.0
+ * @version         1.3.2
  * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -38,6 +38,14 @@ final class AssignmentsTab {
 	 * @since 1.0.0
 	 **/
 	private static $instance;
+
+	/**
+	 * Query parameters of the current page, cached for the request.
+	 *
+	 * @var array
+	 * @since 1.3.2
+	 **/
+	private $query = [];
 
 	/**
 	 * Sets up a new AssignmentsTab instance.

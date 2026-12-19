@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.3.0
+ * @version         1.3.2
  * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -42,7 +42,7 @@ final class TabVoice {
 		$options = Settings::get_instance()->options;
 
 		/** Render Settings fields. */
-		if ( $options['dnd-api-key'] && PHP_VERSION_ID >= 80100 ) {
+		if ( $options['dnd-api-key'] && PHP_VERSION_ID >= 80200 ) {
 
 			add_settings_field(
 				'current_language',
@@ -147,11 +147,16 @@ final class TabVoice {
                 <strong><?php echo esc_attr( Settings::get_instance()->options['language'] ); ?></strong>
             </div>
             <div>
+                <?php
+                /** Voice samples from the Google Cloud documentation. Every voice has a WAV sample, only older voices have MP3. */
+                $sample_url = 'https://docs.cloud.google.com/static/text-to-speech/docs/audio/' . rawurlencode( Settings::get_instance()->options['language'] );
+                ?>
                 <audio controls="">
-                    <source src="https://cloud.google.com/text-to-speech/docs/audio/<?php echo esc_attr( Settings::get_instance()->options['language'] ); ?>.mp3" type="audio/mp3">
-                    <source src="https://cloud.google.com/text-to-speech/docs/audio/<?php echo esc_attr( Settings::get_instance()->options['language'] ); ?>.wav" type="audio/mp3">
+                    <source src="<?php echo esc_url( $sample_url . '.wav' ); ?>" type="audio/wav">
+                    <source src="<?php echo esc_url( $sample_url . '.mp3' ); ?>" type="audio/mpeg">
 					<?php esc_html_e( 'Your browser does not support the audio element.', 'speaker-lite' ); ?>
                 </audio>
+                <p class="mdp-sample-unavailable" style="display: none;"><?php esc_html_e( 'There is no audio sample for this voice.', 'speaker-lite' ); ?></p>
             </div>
         </div>
 		<?php
@@ -547,7 +552,7 @@ final class TabVoice {
 	public function dnd_api_key(): void {
 
 		// Check PHP version
-		if (!(PHP_VERSION_ID >= 80100)) {
+		if (!(PHP_VERSION_ID >= 80200)) {
 			self::php_error_message();
 		}
 
@@ -603,7 +608,7 @@ final class TabVoice {
 		set_exception_handler( [ ErrorHandler::class, 'exception_handler' ] );
 
 		/** Create client object. */
-		self::$tts_client = new TextToSpeechClient();
+		self::$tts_client = Helper::tts_client();
 
 		/** Get a list of voices from transient */
 		if ( self::tts_list_voices_transient() ) {
@@ -666,7 +671,7 @@ final class TabVoice {
 
 		if ( ! is_admin() ) { return; }
 
-        $message = wp_sprintf( "Plugin requires PHP 8.1 or later. Your current PHP version is %s. To ensure optimal performance and compatibility, please update your PHP version.",
+        $message = wp_sprintf( "Plugin requires PHP 8.2 or later. Your current PHP version is %s. To ensure optimal performance and compatibility, please update your PHP version.",
             PHP_VERSION
         );
 

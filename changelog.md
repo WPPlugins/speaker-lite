@@ -1,5 +1,19 @@
 ### Changelog
 
+#### **1.3.2** – 14 December 2026
+
+* **Fixed:** Voice samples on the Voice tab did not play for newer voices. Samples now load from the new Google Cloud documentation address, and a note is shown when a voice has no sample.
+* **Fixed:** PHP 8.2 "Creation of dynamic property" deprecation notice on the front end when Assignments are used.
+
+#### **1.3.1** – 13 December 2026
+
+* **WordPress 7.2:** Tested and compatible with WordPress 7.2.
+* **jQuery 4 readiness:** Replaced jQuery APIs removed in jQuery 4 (`$.isArray`, `$.trim`, `$.isFunction`, `$.type`) in the bundled DataTables, Chosen, UIkit and PeriodPicker scripts, so the settings page keeps working when WordPress moves to jQuery 4.
+* **PHP 8.4+:** Fixed implicitly nullable parameter deprecation notices.
+* **Google Cloud Text-to-Speech:** Library updated to version 1.12.2. Unused dependencies (gRPC, long-running operations, UUID) were removed, so the plugin archive is about half the size.
+* **Improved:** The plugin now connects to Google Text-to-Speech over REST on every host.
+* **PHP 8.2:** Minimum required PHP version raised to 8.2, as required by the updated Google Cloud libraries.
+
 #### **1.3.0** – 7 July 2026
 
 * **WordPress 7.0:** Tested and compatible with WordPress 7.0.

@@ -5,11 +5,10 @@
  * Description: Create an audio version of your posts, with a selection of more than 400 voices across more than 40 languages and variants.
  * Author: Merkulove
  * License: GPLv3 or later
- * Version: 1.3.0
+ * Version: 1.3.2
  * Author URI: https://1.envato.market/cc-merkulove
- * Requires PHP: 8.1
+ * Requires PHP: 8.2
  * Requires at least: 6.0
- * Tested up to: 7.0
  * Text Domain: speaker-lite
  * Domain Path: /languages
  **/
@@ -26,8 +25,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** Include plugin autoloader for additional classes. */
 require __DIR__ . '/src/autoload.php';
 
-/** Includes the autoloader for libraries installed with Composer. */
-require __DIR__ . '/vendor/autoload.php';
+/**
+ * Includes the autoloader for libraries installed with Composer.
+ * The libraries require PHP 8.2: on older PHP the autoloader would stop the whole site,
+ * so it is skipped and CheckCompatibility shows an admin notice instead.
+ **/
+if ( PHP_VERSION_ID >= 80200 ) {
+	require __DIR__ . '/vendor/autoload.php';
+}
 
 use Merkulove\SpeakerLite\Helper;
 use Merkulove\SpeakerLite\MetaBox;

@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.3.0
+ * @version         1.3.2
  * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -177,7 +177,7 @@ final class SpeakerCaster {
 		/** Reuse the caller's client when provided; otherwise create (and later close) our own. */
 		$own_client = ( null === $client );
 		if ( $own_client ) {
-			$client = new TextToSpeechClient();
+			$client = Helper::tts_client();
 		}
 
 		try {
@@ -1467,10 +1467,10 @@ final class SpeakerCaster {
 			wp_send_json_error( esc_html__( 'You are not allowed to do this.', 'speaker-lite' ), 403 );
 		}
 
-		if ( ! ( PHP_VERSION_ID >= 80100 ) ) {
+		if ( ! ( PHP_VERSION_ID >= 80200 ) ) {
 			wp_send_json( [
 				'success' => false,
-				'message' => esc_html__( 'PHP 8.1 or higher is required.', 'speaker-lite' )
+				'message' => esc_html__( 'PHP 8.2 or higher is required.', 'speaker-lite' )
 			] );
 			wp_die();
 		}
@@ -1532,7 +1532,7 @@ final class SpeakerCaster {
 		}
 
 		/** Create a single Text-to-Speech client and reuse it for every part. */
-		$client = new TextToSpeechClient();
+		$client = Helper::tts_client();
 
 		/** Create audio file for each part. */
 		$audio_parts = [];

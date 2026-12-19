@@ -3,9 +3,9 @@ Contributors: merkulove, drinkmaker, phoenixmkua, viktorialev01, podolianochka
 Donate link: https://1.envato.market/speaker-buy
 Tags: speaker, ssml, voice, text to speech, google speech
 Requires at least: 6.0
-Tested up to: 7.0
-Requires PHP: 8.1
-Stable tag: 1.3.0
+Tested up to: 7.2
+Requires PHP: 8.2
+Stable tag: 1.3.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,7 +51,7 @@ Flexible design features allow you to customize the appearance of the player to 
 
 = Ready to work in any environment =
 
-We continuously monitor the latest innovations and trends in the development universe. And they prepared a plugin to work with the newest version of PHP. The Speaker Lite requires PHP version 8.1 or higher and is compatible up to the most recent stable versions.
+We continuously monitor the latest innovations and trends in the development universe. And they prepared a plugin to work with the newest version of PHP. The Speaker Lite requires PHP version 8.2 or higher and is compatible up to the most recent stable versions.
 
 = Reliability and Compatibility  =
 
@@ -60,7 +60,7 @@ Speaker Lite Text-to-Speech Plugin tested and compatible with All Major WP Plugi
 
 = Compatible with PHP 7 =
 
-This plugin used the latest Google libraries which are compatible with PHP 8.1. For optimal performance and compatibility, ensure you're using PHP 8.1 or later. If you're running an older version, consider upgrading.
+This plugin used the latest Google libraries which are compatible with PHP 8.2. For optimal performance and compatibility, ensure you're using PHP 8.2 or later. If you're running an older version, consider upgrading.
 Need a PHP 7 alternative? Look for the Speaker PHP7 child-plugin within the Speaker PRO package.
 
 = Feel the Power of Speaker PRO  =
@@ -83,12 +83,12 @@ Go [PRO](https://1.envato.market/speaker-buy).
 = Minimum Requirements =
 
 * WordPress 6.0 or greater
-* PHP version 8.1 or greater
+* PHP version 8.2 or greater
 * MySQL version 5.0 or greater
 
 = Recommended Hosting Requirements =
 
-* PHP version 8.1 or greater
+* PHP version 8.2 or greater
 * MySQL version 8.0 or greater OR MariaDB version 10.4 or greater
 * WordPress Memory limit of 64 MB or greater (128 MB or higher is preferred)
 
@@ -126,6 +126,18 @@ Google provides a free quota of 4 million characters every month. If your websit
 7. **Uninstall** Control the Uninstall plugin Settings and Audio records
 
 == Changelog ==
+
+= 1.3.2 =
+* **Fixed:** Voice samples on the Voice tab did not play for newer voices. Samples now load from the new Google Cloud documentation address, and a note is shown when a voice has no sample.
+* **Fixed:** PHP 8.2 "Creation of dynamic property" deprecation notice on the front end when Assignments are used.
+
+= 1.3.1 =
+* **WordPress 7.2:** Tested and compatible with WordPress 7.2.
+* **jQuery 4 readiness:** Replaced jQuery APIs removed in jQuery 4 (`$.isArray`, `$.trim`, `$.isFunction`, `$.type`) in the bundled DataTables, Chosen, UIkit and PeriodPicker scripts, so the settings page keeps working when WordPress moves to jQuery 4.
+* **PHP 8.4+:** Fixed implicitly nullable parameter deprecation notices.
+* **Google Cloud Text-to-Speech:** Library updated to version 1.12.2. Unused dependencies (gRPC, long-running operations, UUID) were removed, so the plugin archive is about half the size.
+* **Improved:** The plugin now connects to Google Text-to-Speech over REST on every host.
+* **PHP 8.2:** Minimum required PHP version raised to 8.2, as required by the updated Google Cloud libraries.
 
 = 1.3.0 =
 * **WordPress 7.0:** Tested and compatible with WordPress 7.0.

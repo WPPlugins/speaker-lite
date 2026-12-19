@@ -4,7 +4,7 @@
  * Exclusively on Envato Market: https://speaker-airy.merkulov.design/
  *
  * @encoding        UTF-8
- * @version         1.3.0
+ * @version         1.3.2
  * @copyright       Copyright (C) 2018 - 2026 Merkulove ( https://merkulov.design/ ). All rights reserved.
  * @license         GPLv3 or later
  * @contributors    Alexander Khmelnitskiy (info@alexander.khmelnitskiy.ua), Dmitry Merkulov (dmitry@merkulov.design)
@@ -21,6 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WP_Filesystem_Direct;
+use Google\Cloud\TextToSpeech\V1\Client\TextToSpeechClient;
 
 /**
  * SINGLETON: Class used to implement work with WordPress filesystem.
@@ -197,6 +198,34 @@ final class Helper {
 		}
 
 		return $value;
+
+	}
+
+	/**
+	 * Create a Text-to-Speech client authorized with the API key from the plugin settings.
+	 *
+	 * The key is passed to the client directly, so the Google libraries in vendor/
+	 * stay unmodified and can be updated with Composer.
+	 *
+	 * @static
+	 * @return TextToSpeechClient
+	 * @since 1.3.1
+	 **/
+	public static function tts_client(): TextToSpeechClient {
+
+		$options = [
+			/** REST works on every host and does not need the gRPC libraries. */
+			'transport' => 'rest',
+		];
+
+		/** API key (service account JSON) from the plugin settings. Without it, Google default credentials are used. */
+		$api_key     = Settings::get_instance()->options['dnd-api-key'];
+		$credentials = $api_key ? json_decode( base64_decode( $api_key ), true ) : null;
+		if ( is_array( $credentials ) ) {
+			$options['credentials'] = $credentials;
+		}
+
+		return new TextToSpeechClient( $options );
 
 	}
 

@@ -25,6 +25,7 @@
 namespace Google\Cloud\TextToSpeech\V1\Client;
 
 use Google\ApiCore\ApiException;
+use Google\ApiCore\BidiStream;
 use Google\ApiCore\CredentialsWrapper;
 use Google\ApiCore\GapicClientTrait;
 use Google\ApiCore\ResourceHelperTrait;
@@ -37,6 +38,7 @@ use Google\Cloud\TextToSpeech\V1\ListVoicesResponse;
 use Google\Cloud\TextToSpeech\V1\SynthesizeSpeechRequest;
 use Google\Cloud\TextToSpeech\V1\SynthesizeSpeechResponse;
 use GuzzleHttp\Promise\PromiseInterface;
+use Psr\Log\LoggerInterface;
 
 /**
  * Service Description: Service that implements Google Cloud Text-to-Speech API.
@@ -49,8 +51,8 @@ use GuzzleHttp\Promise\PromiseInterface;
  * name, and additionally a parseName method to extract the individual identifiers
  * contained within formatted names that are returned by the API.
  *
- * @method PromiseInterface listVoicesAsync(ListVoicesRequest $request, array $optionalArgs = [])
- * @method PromiseInterface synthesizeSpeechAsync(SynthesizeSpeechRequest $request, array $optionalArgs = [])
+ * @method PromiseInterface<ListVoicesResponse> listVoicesAsync(ListVoicesRequest $request, array $optionalArgs = [])
+ * @method PromiseInterface<SynthesizeSpeechResponse> synthesizeSpeechAsync(SynthesizeSpeechRequest $request, array $optionalArgs = [])
  */
 final class TextToSpeechClient
 {
@@ -131,14 +133,14 @@ final class TextToSpeechClient
      * listed, then parseName will check each of the supported templates, and return
      * the first match.
      *
-     * @param string $formattedName The formatted name string
-     * @param string $template      Optional name of template to match
+     * @param string  $formattedName The formatted name string
+     * @param ?string $template      Optional name of template to match
      *
      * @return array An associative array from name component IDs to component values.
      *
      * @throws ValidationException If $formattedName could not be matched.
      */
-    public static function parseName(string $formattedName, string $template = null): array
+    public static function parseName(string $formattedName, ?string $template = null): array
     {
         return self::parseFormattedName($formattedName, $template);
     }
@@ -193,6 +195,9 @@ final class TextToSpeechClient
      *     @type callable $clientCertSource
      *           A callable which returns the client cert as a string. This can be used to
      *           provide a certificate and private key to the transport layer for mTLS.
+     *     @type false|LoggerInterface $logger
+     *           A PSR-3 compliant logger. If set to false, logging is disabled, ignoring the
+     *           'GOOGLE_SDK_PHP_LOGGING' environment flag
      * }
      *
      * @throws ValidationException
@@ -238,6 +243,28 @@ final class TextToSpeechClient
     public function listVoices(ListVoicesRequest $request, array $callOptions = []): ListVoicesResponse
     {
         return $this->startApiCall('ListVoices', $request, $callOptions)->wait();
+    }
+
+    /**
+     * Performs bidirectional streaming speech synthesis: receive audio while
+     * sending text.
+     *
+     * @example samples/V1/TextToSpeechClient/streaming_synthesize.php
+     *
+     * @param array $callOptions {
+     *     Optional.
+     *
+     *     @type int $timeoutMillis
+     *           Timeout to use for this call.
+     * }
+     *
+     * @return BidiStream
+     *
+     * @throws ApiException Thrown if the API call fails.
+     */
+    public function streamingSynthesize(array $callOptions = []): BidiStream
+    {
+        return $this->startApiCall('StreamingSynthesize', null, $callOptions);
     }
 
     /**
